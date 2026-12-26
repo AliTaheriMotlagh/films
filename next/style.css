@@ -10,7 +10,6 @@
 @font-face{font-family:Baloo;src:url(fonts/baloo-fa.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FEFC}
 @font-face{font-family:Playpen;src:url(fonts/playpen-fa.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FEFC}
 @font-face{font-family:Kufi;src:url(fonts/kufi-fa.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FEFC}
-@font-face{font-family:Katibeh;src:url(fonts/katibeh-fa.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FEFC}
 
 /* ── پایه ── */
 *{box-sizing:border-box;min-width:0}
@@ -148,21 +147,21 @@ dl{display:flex;flex-wrap:wrap;gap:6px 28px}dl div{display:flex;gap:8px}dt{opaci
 /* ── ۸. نئون ── */
 [data-s=neon]{--bg:#0c0710;--ink:#ffe9f3;--f:Vazirmatn;--bar:#150c1af2;--barink:#d9bfd0;--focus:#19d3ff;color-scheme:dark}
 [data-s=neon] header{position:absolute;inset:0 0 auto}[data-s=neon] h1{font-weight:400;color:#d6f8ff;text-shadow:0 0 6px #19d3ff,0 0 22px #19d3ff}[data-s=neon] #logo svg{filter:drop-shadow(0 0 5px #ff2a7f) drop-shadow(0 0 14px #ff2a7f)}
-[data-s=neon] .art svg{height:max(400px,47vw);overflow:hidden}
-[data-s=neon] .info{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 30px;padding:0 16px 64px;margin-top:-8px;font-weight:300}[data-s=neon] dt{opacity:.8}[data-s=neon] dd{font-weight:500}[data-s=neon] .en{letter-spacing:.04em}
+[data-s=neon] .art svg{height:max(400px,47vw);overflow:hidden;-webkit-mask-image:linear-gradient(#000 86%,#0000);mask-image:linear-gradient(#000 86%,#0000)}
+[data-s=neon] .info{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 30px;padding:14px 16px 64px;font-weight:300}[data-s=neon] dt{opacity:.8}[data-s=neon] dd{font-weight:500}[data-s=neon] .en{letter-spacing:.04em}
 [data-s=neon] .watch{border:2.5px solid #ffd9e8;border-radius:99px;box-shadow:0 0 6px #ff2a7f,0 0 20px #ff2a7f,inset 0 0 14px #ff2a7f99;text-shadow:0 0 10px #ff2a7f;font-weight:500}[data-s=neon] .note{flex-basis:100%;max-width:none;text-align:center;opacity:.85}
 [data-s=neon] #bar{border:2px solid #ffc9de;border-radius:99px;padding:0 10px;box-shadow:0 0 6px #ff2a7f,0 0 22px #ff2a7f88}[data-s=neon] #bar button{font-size:15px;font-weight:400}[data-s=neon] #bar [aria-pressed=true]{color:#fff;font-weight:600;text-shadow:0 0 6px #19d3ff,0 0 16px #19d3ff}
 @media(prefers-reduced-motion:no-preference){[data-s=neon] .loud .buzz{animation:buzz 7s infinite}}
 @keyframes buzz{0%,86%,88%,90.5%,to{opacity:1}87%,89.5%{opacity:.45}}
 
 /* ── ۹. کاشی ── */
-[data-s=kashi]{--bg:#fbf4e2;--ink:#12308f;--f:Katibeh;--bar:#12308f;--barink:#fbf4e2}
+[data-s=kashi]{--bg:#fbf4e2;--ink:#12308f;--f:Markazi;--bar:#12308f;--barink:#fbf4e2}
 [data-s=kashi] body{font-size:22px;line-height:1.5}
-[data-s=kashi] header{background:#12308f;color:#fbf4e2;border-bottom:8px solid #e5a92f;padding-block:12px}[data-s=kashi] h1{font-size:clamp(28px,3.2vw,42px)}
+[data-s=kashi] header{background:#12308f;color:#fbf4e2;border-bottom:8px solid #e5a92f;padding-block:12px}[data-s=kashi] h1{font-size:clamp(28px,3.2vw,42px);font-weight:600}
 [data-s=kashi] .art svg{height:max(420px,46vw);overflow:hidden}
 [data-s=kashi] .info{display:grid;justify-items:center;gap:10px;padding:26px 16px 44px;text-align:center;border-top:8px solid #e5a92f}[data-s=kashi] .en{font:600 17px Vazirmatn}[data-s=kashi] dl{justify-content:center;font-size:26px}[data-s=kashi] dt{opacity:.8}
-[data-s=kashi] .watch{background:#0d6d70;color:#fff;font-size:26px;font-weight:400;padding:4px 44px;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%)}[data-s=kashi] .note{font-size:20px;opacity:1}
-[data-s=kashi] #bar{border:3px solid #e5a92f}[data-s=kashi] #bar button{font-size:20px}[data-s=kashi] #bar [aria-pressed=true]{background:#e5a92f;color:#12205c}
+[data-s=kashi] .watch{background:#0d6d70;color:#fff;font-size:26px;font-weight:600;padding:4px 44px;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%)}[data-s=kashi] .note{font-size:20px;opacity:1}
+[data-s=kashi] #bar{border:3px solid #e5a92f}[data-s=kashi] #bar button{font-size:19px;font-weight:600}[data-s=kashi] #bar [aria-pressed=true]{background:#e5a92f;color:#12205c}
 
 /* ── ۱۰. استوری‌بورد ── */
 [data-s=story]{--bg:#e9e4d7;--ink:#2c2d33;--f:Playpen;--bar:#fffdf7;--barink:#2c2d33}
@@ -182,8 +181,8 @@ dl{display:flex;flex-wrap:wrap;gap:6px 28px}dl div{display:flex;gap:8px}dt{opaci
 [data-s=aura] body::after{z-index:-1;inset:0;background:url(img/grain.png);mix-blend-mode:multiply;opacity:.8;pointer-events:none}
 [data-s=aura] h1{font-weight:400}[data-s=aura] header{position:absolute;inset:0 0 auto}
 [data-s=aura] .film{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:110px max(4vw,18px) 100px}[data-s=aura] .art{display:grid;place-items:center}[data-s=aura] .line{width:100%;max-width:1500px}
-[data-s=aura] .orb{display:grid;place-items:center;width:min(76vw,56svh);aspect-ratio:1;border-radius:50%;padding:13%;background:radial-gradient(circle at 34% 30%,#fff6c9,#ffd27a 26%,#ff8f6b 52%,#e987d6 76%,#a98bff);box-shadow:0 0 90px 30px #ffd9a866}
-[data-s=aura] .info{display:flex;flex-wrap:wrap;align-items:center;gap:10px 34px;border-top:1px solid #160a12;padding-top:16px}[data-s=aura] dt{opacity:.8}[data-s=aura] dd{font-weight:500}[data-s=aura] .note{opacity:1}
+[data-s=aura] .orb{display:grid;place-items:center;width:min(76vw,56svh);aspect-ratio:1;border-radius:50%;padding:min(10vw,7.4svh);background:radial-gradient(circle at 34% 30%,#fff6c9,#ffd27a 26%,#ff8f6b 52%,#e987d6 76%,#a98bff);box-shadow:0 0 90px 30px #ffd9a866}
+[data-s=aura] .info{display:flex;flex-wrap:wrap;align-items:center;gap:10px 34px;border-top:1px solid #160a12;padding-top:16px}[data-s=aura] dt{opacity:.8}[data-s=aura] dd{font-weight:500}[data-s=aura] .note{opacity:1;max-width:none}[data-s=aura] .watch{order:2}
 [data-s=aura] .watch{margin-inline-start:auto;border:1px solid #160a12;border-radius:99px;font-weight:500}[data-s=aura] .watch:hover{background:#160a12;color:#fff}
 [data-s=aura] #bar{border-radius:99px;padding:0 10px}[data-s=aura] #bar button{font-size:15px;font-weight:400}[data-s=aura] #bar [aria-pressed=true]{color:#ffc98f;font-weight:700}
 @media(prefers-reduced-motion:no-preference){[data-s=aura] body::before{animation:drift 22s ease-in-out infinite alternate}}

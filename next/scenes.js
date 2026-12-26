@@ -6,7 +6,7 @@
   const safe = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
 
   // تیتر فیلم در یک قاب به پهنای w. اگر تیتراژ برداری نباشد خود اسم نوشته می‌شود
-  const WEB = { card: 'Lalezar', Changa: 'Kufi', Moj: 'Lalezar', Gulzar: 'Markazi', Thin: 'Vazirmatn', Vazir: 'Vazirmatn' };
+  const WEB = { card: 'Lalezar', Changa: 'Kufi', Naskh: 'Markazi', Moj: 'Lalezar', Gulzar: 'Markazi', Thin: 'Vazirmatn', Vazir: 'Vazirmatn' };
   // font: اگه همون اسم با حرف‌های کامل توی FACES باشه، به جای نوشته‌ی بریده‌ی تیتراژ اون میاد
   const shape = (f, font) => (FACES[font] || {})[f.mark] || MARKS[f.mark];
   const box = (f, font) => (shape(f, font) || { box: [f.title.length * 62 + 60, 150] }).box;
@@ -181,9 +181,9 @@
 
     // تابلوی نئون روی دیوار آجری
     neon(f, tall) {
-      const loud = f.size === 'loud', W = tall ? 780 : 1440, H = tall ? 900 : 780, w = loud ? (tall ? 600 : 800) : (tall ? 500 : 560), h = high(f, w, 'Gulzar'), x = (W - w) / 2, y = (H - h) / 2 - (loud ? 0 : 10), id = 'n' + uid++, hot = loud ? '#ff2a7f' : '#ffb01f', cool = loud ? '#19d3ff' : '#ff3b4e', px = n => pen(f, w, n, 'Gulzar');
+      const loud = f.size === 'loud', W = tall ? 780 : 1440, H = tall ? 900 : 780, w = loud ? (tall ? 600 : 780) : (tall ? 500 : 560), h = high(f, w, 'Gulzar'), x = (W - w) / 2, y = (H - h) / 2 - (loud ? 0 : 10), id = 'n' + uid++, hot = loud ? '#ff2a7f' : '#ffb01f', cool = loud ? '#19d3ff' : '#ff3b4e', px = n => pen(f, w, n, 'Gulzar');
       const tube = (d, c, k = 1) => `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="${c}" stroke-width="${26 * k}" opacity=".55" filter="url(#${id}b)"/><path d="${d}" stroke="${c}" stroke-width="${10 * k}"/><path d="${d}" stroke="#fff" stroke-width="${3.6 * k}" opacity=".92"/></g>`;
-      const X = tall ? 40 : 190, Y = tall ? 130 : 70, R = 70, w2 = W - X * 2, h2 = H - Y * 2;
+      const X = tall ? 40 : 256, Y = tall ? 130 : 64, R = 70, w2 = W - X * 2, h2 = H - Y * 2;
       const frame = loud
         ? `M${X + R} ${Y}H${X + w2 - R}q${R} 0 ${R} ${R}V${Y + h2 - R}q0 ${R} ${-R} ${R}H${X + w2 * .62}M${X + w2 * .5} ${Y + h2}H${X + R}q${-R} 0 ${-R} ${-R}V${Y + R}q0 ${-R} ${R} ${-R}`
         : `M${W / 2 - 330 * (tall ? 1 : 1.1)} ${y + h + 74}q${165 * (tall ? 1 : 1.1)} 46 ${330 * (tall ? 1 : 1.1)} 0t${330 * (tall ? 1 : 1.1)} 0`;
@@ -207,17 +207,17 @@
         ${one(T / 2, T / 2, lapis, turq, gold)}${one(T * 1.5, T * 1.5, lapis, turq, gold)}${one(T * 1.5, T / 2, milk, lapis, gold)}${one(T / 2, T * 1.5, milk, lapis, gold)}</pattern><linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#001a4d" stop-opacity=".28"/></linearGradient>`;
       let middle;
       if (loud) {
-        const w = tall ? 500 : 800, h = high(f, w, 'Katibeh'), X = tall ? 26 : 120, w2 = W - X * 2, hh = h + (tall ? 130 : 150), Y = (H - hh) / 2, e = tall ? 60 : 110;
+        const w = tall ? 500 : 780, h = high(f, w, 'Naskh'), X = tall ? 26 : 120, w2 = W - X * 2, hh = h + (tall ? 130 : 150), Y = (H - hh) / 2, e = tall ? 60 : 110;
         const plate = o => `M${X + e} ${Y + o}H${X + w2 - e}q${e * .16} ${hh * .2} ${e * .5} ${hh * .24}q${e * .1} ${hh * .16} ${e * .5 - o} ${hh * .26 - o}q${-e * .4 + o} ${hh * .1 - o} ${-e * .5 + o} ${hh * .26 - o}q${-e * .34} ${hh * .04} ${-e * .5} ${hh * .24}H${X + e}q${-e * .16} ${-hh * .2} ${-e * .5} ${-hh * .24}q${-e * .1} ${-hh * .16} ${-e * .5 + o} ${-hh * .26 + o}q${e * .4 - o} ${-hh * .1 + o} ${e * .5 - o} ${-hh * .26 + o}q${e * .34} ${-hh * .04} ${e * .5} ${-hh * .24}Z`;
         middle = `<rect y="${Y - 34}" width="${W}" height="${hh + 68}" fill="${gold}"/><rect y="${Y - 24}" width="${W}" height="${hh + 48}" fill="${turq}"/>
           <path d="${plate(0)}" fill="${lapis}" stroke="${milk}" stroke-width="9" stroke-linejoin="round"/>
           <path d="${plate(16)}" fill="none" stroke="${gold}" stroke-width="3" stroke-linejoin="round"/>
           ${[X + e * .8, W - X - e * .8].map(cx => petals(cx, H / 2, e * .42, 8, turq) + `<circle cx="${cx}" cy="${H / 2}" r="${e * .09}" fill="${gold}"/>`).join('')}
-          ${mark(f, (W - w) / 2, (H - h) / 2, w, `fill="${milk}" stroke="${lapis}" stroke-width="${pen(f, w, 9, 'Katibeh')}" paint-order="stroke" stroke-linejoin="round"`, 'Katibeh')}`;
+          ${mark(f, (W - w) / 2, (H - h) / 2, w, `fill="${milk}" stroke="${lapis}" stroke-width="${pen(f, w, 9, 'Naskh')}" paint-order="stroke" stroke-linejoin="round"`, 'Naskh')}`;
       } else {
-        const w = tall ? 390 : 362, h = high(f, w, 'Katibeh'), R = tall ? 356 : 330;
+        const w = tall ? 390 : 362, h = high(f, w, 'Naskh'), R = tall ? 356 : 330;
         middle = `<path d="${star(W / 2, H / 2, R, .86, 16)}" fill="${gold}" stroke="${milk}" stroke-width="8" stroke-linejoin="round"/><path d="${star(W / 2, H / 2, R * .9, .86, 16)}" fill="${turq}"/><g opacity=".9">${petals(W / 2, H / 2, R * .82, 16, milk)}</g>
-          <circle cx="${W / 2}" cy="${H / 2}" r="${R * .66}" fill="${lapis}" stroke="${milk}" stroke-width="7"/>${mark(f, (W - w) / 2, (H - h) / 2, w, `fill="${milk}"`, 'Katibeh')}`;
+          <circle cx="${W / 2}" cy="${H / 2}" r="${R * .66}" fill="${lapis}" stroke="${milk}" stroke-width="7"/>${mark(f, (W - w) / 2, (H - h) / 2, w, `fill="${milk}"`, 'Naskh')}`;
       }
       return svg(W, H, `<defs>${tiles}</defs><rect width="${W}" height="${H}" fill="url(#${id})"/>${middle}<rect width="${W}" height="${H}" fill="url(#${id}l)"/>`, 'preserveAspectRatio="xMidYMid slice"');
     },
@@ -251,7 +251,7 @@
         return svg(W, H, `<rect width="${W}" height="${H}" fill="#1f8a80"/>${[1180, 1000].map((n, k) => mark(f, x, y, w, `fill="none" stroke="${['#ffc62e', '#1f8a80'][k]}" stroke-width="${pen(f, w, n * (tall ? .62 : .8), 'Moj').toFixed(0)}" stroke-linejoin="round"`, 'Moj')).join('')}
           ${S.map((n, k) => mark(f, x, y, w, `fill="${C[k]}" stroke="${C[k]}" stroke-width="${pen(f, w, n * .5, 'Moj').toFixed(0)}" stroke-linejoin="round"`, 'Moj')).join('')}${mark(f, x, y, w, 'fill="#fff3d6"', 'Moj')}`, 'preserveAspectRatio="xMidYMid slice"');
       }
-      const ring = (R, a, n, t) => { let d = ''; for (let i = 0; i <= 120; i++) { const q = i / 120 * Math.PI * 2, r = R + a * Math.sin(q * n + t); d += (i ? 'L' : 'M') + (W / 2 + r * Math.cos(q)).toFixed(1) + ' ' + (H / 2 + r * Math.sin(q)).toFixed(1) } return d + 'Z' };
+      const ring = (R, a, n, t) => { let d = ''; for (let i = 0; i < 300; i++) { const q = i / 300 * Math.PI * 2, r = R + a * Math.sin(q * n + t); d += (i ? 'L' : 'M') + (W / 2 + r * Math.cos(q)).toFixed(1) + ' ' + (H / 2 + r * Math.sin(q)).toFixed(1) } return d + 'Z' };
       const w = tall ? 400 : 440, h = high(f, w, 'Moj'), P = ['#d8352a', '#ff8420', '#ffc62e', '#ffdfe0', '#1f8a80', '#57163b']; let g = '';
       for (let k = 0; k < 13; k++) g += `<path d="${ring(980 - k * 58, 46 - k * 1.2, 10, k * .22)}" fill="${P[k % 6]}"/>`;
       return svg(W, H, `<rect width="${W}" height="${H}" fill="#57163b"/>${g}<path d="${ring(262, 26, 10, 2.9)}" fill="#fff3d6"/>${mark(f, (W - w) / 2, (H - h) / 2, w, 'fill="#57163b"', 'Moj')}`, 'preserveAspectRatio="xMidYMid slice"');
