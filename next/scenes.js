@@ -181,9 +181,9 @@
 
     // تابلوی نئون روی دیوار آجری
     neon(f, tall) {
-      const loud = f.size === 'loud', W = tall ? 780 : 1440, H = tall ? 900 : 780, w = loud ? (tall ? 600 : 780) : (tall ? 500 : 560), h = high(f, w, 'Gulzar'), x = (W - w) / 2, y = (H - h) / 2 - (loud ? 0 : 10), id = 'n' + uid++, hot = loud ? '#ff2a7f' : '#ffb01f', cool = loud ? '#19d3ff' : '#ff3b4e', px = n => pen(f, w, n, 'Gulzar');
+      const loud = f.size === 'loud', W = tall ? 780 : 1440, H = tall ? (loud ? 990 : 900) : 780, w = loud ? (tall ? 600 : 780) : (tall ? 500 : 560), h = high(f, w, 'Gulzar'), x = (W - w) / 2, y = (H - h) / 2 + (loud ? (tall ? 45 : 0) : -10), id = 'n' + uid++, hot = loud ? '#ff2a7f' : '#ffb01f', cool = loud ? '#19d3ff' : '#ff3b4e', px = n => pen(f, w, n, 'Gulzar');
       const tube = (d, c, k = 1) => `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="${c}" stroke-width="${26 * k}" opacity=".55" filter="url(#${id}b)"/><path d="${d}" stroke="${c}" stroke-width="${10 * k}"/><path d="${d}" stroke="#fff" stroke-width="${3.6 * k}" opacity=".92"/></g>`;
-      const X = tall ? 40 : 256, Y = tall ? 130 : 64, R = 70, w2 = W - X * 2, h2 = H - Y * 2;
+      const X = tall ? 40 : 256, Y = tall ? 200 : 64, R = 70, w2 = W - X * 2, h2 = H - Y - (tall ? 110 : 64);
       const frame = loud
         ? `M${X + R} ${Y}H${X + w2 - R}q${R} 0 ${R} ${R}V${Y + h2 - R}q0 ${R} ${-R} ${R}H${X + w2 * .62}M${X + w2 * .5} ${Y + h2}H${X + R}q${-R} 0 ${-R} ${-R}V${Y + R}q0 ${-R} ${R} ${-R}`
         : `M${W / 2 - 330 * (tall ? 1 : 1.1)} ${y + h + 74}q${165 * (tall ? 1 : 1.1)} 46 ${330 * (tall ? 1 : 1.1)} 0t${330 * (tall ? 1 : 1.1)} 0`;
