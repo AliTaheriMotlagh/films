@@ -1,7 +1,9 @@
 {
-  const STYLES = [
+  const STYLES = [   // دوازده تا، مثل ساعت؛ عقربه‌ی لوگو روی شماره‌ی هر استایل می‌ایسته
     ['titr', 'تیتراژ'], ['kolazh', 'کولاژ'], ['rizo', 'ریزو'],
-    ['brutal', 'بروتال'], ['shishe', 'شیشه'], ['krom', 'کروم']
+    ['brutal', 'بروتال'], ['shishe', 'شیشه'], ['krom', 'کروم'],
+    ['vhs', 'وی‌اچ‌اس'], ['neon', 'نئون'], ['kashi', 'کاشی'],
+    ['story', 'استوری‌بورد'], ['aura', 'گرادیان'], ['moj', 'سایکدلیک']
   ];
   const root = document.documentElement, $ = s => document.querySelector(s);
   const calm = matchMedia('(prefers-reduced-motion:reduce)'), phone = matchMedia('(max-width:700px)');
@@ -27,8 +29,11 @@
     const s = root.dataset.s;
     FILMS.forEach((f, i) => { $(`#film-${CSS.escape(f.id)} .art`).innerHTML = SCENES[s](f, phone.matches, i) });
     const at = STYLES.findIndex(x => x[0] === s);
-    document.querySelectorAll('#bar button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === s));
-    root.style.setProperty('--hour', (at * 60 - 34 + turns * 360) + 'deg');
+    const bar = $('#bar');
+    bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === s));
+    const a = $('#s-' + s).getBoundingClientRect(), z = bar.getBoundingClientRect();   // روی گوشی، استایل فعلی وسط نوار بیاد
+    bar.scrollBy({ left: a.left + a.width / 2 - z.left - z.width / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+    root.style.setProperty('--hour', (at * 360 / STYLES.length - 34 + turns * 360) + 'deg');
     root.style.setProperty('--minute', turns * 360 + 'deg');
   };
   const go = (k, save = true) => {
