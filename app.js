@@ -69,6 +69,5 @@
   player.addEventListener('click', e => { if (e.target === player) shut() });
   player.addEventListener('close', stop);
 
-  $('#channel').href = SITE.channel;
   draw();
 }

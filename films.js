@@ -10,18 +10,12 @@
 //  video    اگه فایل فیلم رو کنار سایت گذاشتی، مثلاً 'films/little.mp4'؛ اون‌وقت توی خود سایت پخش می‌شه
 //  adult    true یعنی محدودیت سنی داره و توی خود یوتیوب باز می‌شه
 // ─────────────────────────────────────────────────────────────
-window.SITE = {
-  name: 'علی طاهری',
-  role: 'کارگردان',
-  channel: 'https://www.youtube.com/@Alitaherimotlagh'
-};
-
 window.FILMS = [
   {
     id: 'hamshahri', size: 'loud', mark: 'hamshahri',
     title: 'همشهری', en: 'Hamshahri',
     time: '03:17',
-    facts: [['سال', '۱۴۰۲'], ['مدت', '۳:۱۷']],
+    facts: [['تاریخ', 'بهار ۱۴۰۲'], ['مدت', '۳:۱۷']],
     youtube: 'Kb0F_Y6gJpk',
     adult: true
   },
@@ -29,7 +23,7 @@ window.FILMS = [
     id: 'little', size: 'quiet', mark: 'little',
     title: 'یه چیز کوچیک', en: 'A Little Thing',
     time: '02:03',
-    facts: [['انتشار', '۱۴۰۵'], ['مدت', '۲:۰۳'], ['دیالوگ', 'ندارد']],
+    facts: [['تاریخ', 'زمستان ۱۴۰۱'], ['مدت', '۲:۰۳']],
     youtube: 'EAyJJ59wsDE'
   }
 ];

@@ -6,14 +6,17 @@
   const safe = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
 
   // تیتر فیلم در یک قاب به پهنای w. اگر تیتراژ برداری نباشد خود اسم نوشته می‌شود
-  const box = f => (MARKS[f.mark] || { box: [f.title.length * 62 + 60, 150] }).box;
+  // font: اگه همون اسم با حرف‌های کامل توی FACES باشه، به جای نوشته‌ی بریده‌ی تیتراژ اون میاد
+  const shape = (f, font) => (FACES[font] || {})[f.mark] || MARKS[f.mark];
+  const box = (f, font) => (shape(f, font) || { box: [f.title.length * 62 + 60, 150] }).box;
   const mark = (f, x, y, w, attrs = '', font = 'Lalezar') => {
-    const m = MARKS[f.mark], [bw, bh] = box(f), k = w / bw;
+    const m = shape(f, font), [bw, bh] = box(f, font), k = w / bw;
     return m
       ? `<path transform="translate(${x} ${y}) scale(${k})" fill-rule="evenodd" d="${m.d}" ${attrs}/>`
-      : `<text transform="translate(${x + w / 2} ${y + bh * k * .74}) scale(${k})" text-anchor="middle" font-family="${font},${FA}" font-size="120" ${attrs}>${safe(f.title)}</text>`;
+      : `<text transform="translate(${x + w / 2} ${y + bh * k * .74}) scale(${k})" text-anchor="middle" font-family="${font === 'card' ? 'Lalezar' : font},${FA}" font-size="120" ${attrs}>${safe(f.title)}</text>`;
   };
-  const high = (f, w) => w * box(f)[1] / box(f)[0];
+  const high = (f, w, font) => w * box(f, font)[1] / box(f, font)[0];
+  const pen = (f, w, px, font) => px * box(f, font)[0] / w;   // ضخامت خط به پیکسل قاب
 
   // لبه‌ی پاره
   const torn = (x, y, w, h, amp, seed, step = 16) => {
@@ -90,7 +93,7 @@
           const x = sx + sw / n * i, id = 'k' + uid++;
           cut += `<g transform="translate(0 ${off[i]}) rotate(${rot[i]} ${x + sw / n / 2} ${sy + sh / 2})"><clipPath id="${id}"><path d="M${x} ${sy - 14}h${sw / n - 3}v${sh + 28}h${-sw / n + 3}z"/></clipPath>
             <path d="M${x + 6} ${sy + 4}h${sw / n - 3}v${sh + 8}h${-sw / n + 3}z" fill="#0004"/>
-            <g clip-path="url(#${id})"><rect x="${sx}" y="${sy - 14}" width="${sw}" height="${sh + 28}" fill="#fff"/><rect x="${sx}" y="${sy - 7}" width="${sw}" height="${sh + 14}" fill="#ee1c1f"/>${mark(f, sx, sy, sw, 'fill="#0d0c0b"')}</g></g>`;
+            <g clip-path="url(#${id})"><rect x="${sx}" y="${sy - 14}" width="${sw}" height="${sh + 28}" fill="#fff"/><rect x="${sx}" y="${sy - 7}" width="${sw}" height="${sh + 14}" fill="#ee1c1f"/>${mark(f, sx, sy, sw, 'fill="#0d0c0b"', 'card')}</g></g>`;
         }
         return svg(W, H, tall ? `
           ${piece(210, 40, 520, 620, 31, news(210, 40, 520, 620, 3, 77), { turn: 3 })}
@@ -106,7 +109,7 @@
       }
       const w = tall ? 330 : 350, x = tall ? 225 : 545, y = tall ? 480 : 400;
       return svg(W, H, `${piece(tall ? 50 : 130, tall ? 60 : 60, tall ? 680 : 1180, tall ? 900 : 730, 8, `<rect width="${W}" height="${H}" fill="#fbfbf9"/><path d="M0 0" />`, { amp: 6, edge: '#fff', turn: -.8 })}
-        ${piece(x, y, w, high(f, w) + 34, 23, `<rect x="${x}" y="${y}" width="${w}" height="140" fill="#161514"/>${mark(f, x + 26, y + 20, w - 52, 'fill="#f4f2ec"')}`, { amp: 3, rim: 5, turn: -3 })}
+        ${piece(x, y, w, high(f, w) + 34, 23, `<rect x="${x}" y="${y}" width="${w}" height="140" fill="#161514"/>${mark(f, x + 26, y + 20, w - 52, 'fill="#f4f2ec"', 'card')}`, { amp: 3, rim: 5, turn: -3 })}
         ${tape(x + w / 2 - 40, y - 26, 90, 5, '#f3d34a')}
         <g fill="none" stroke="${blue}" stroke-width="5" stroke-linecap="round"><path d="M${x - 60} ${y + 70}c-20-110 150-150 270-136 140 16 210 90 170 160-46 78-240 96-350 66-70-20-110-60-86-122"/><path d="M${x + w + 120} ${y + 260}c-20-60-50-90-104-112M${x + w + 46} ${y + 140}l-34 6 20 32"/></g>`);
     },
@@ -115,8 +118,8 @@
       const W = 900, H = 1200, pink = '#ff3f6e', teal = '#00767f';
       const reg = [[40, 40], [860, 40], [40, 1160], [860, 1160]].map(([x, y]) => `<g stroke="${teal}" stroke-width="2" fill="none"><circle cx="${x}" cy="${y}" r="9"/><path d="M${x - 18} ${y}h36M${x} ${y - 18}v36"/></g>`).join('');
       if (f.size === 'loud') {
-        const w = 860, h = high(f, w) + 12; let a = '', b = '';
-        for (let k = 0; k < 4; k++) { const y = 548 + k * (h - 8); a += mark(f, 20, y, w, `fill="${pink}"`, 'Rakkas'); b += k === 0 ? mark(f, 29, y + 9, w, `fill="${teal}"`, 'Rakkas') : '' }
+        const w = 780, h = high(f, w, 'Lalezar'); let a = '', b = '';
+        for (let k = 0; k < 3; k++) { const y = 560 + k * h * .8; a += mark(f, 60, y, w, `fill="${pink}"`, 'Lalezar'); b += k === 0 ? mark(f, 69, y + 9, w, `fill="${teal}"`, 'Lalezar') : '' }
         return svg(W, H, `<g class="ink">${dots(560, 330, 270, 17, pink, q => 1.02 - q * .55, .4)}</g>
           <g class="ink"><svg x="60" y="60" width="780" height="500" viewBox="60 0 1250 900" preserveAspectRatio="xMidYMid slice">${hills(teal + '00', teal)}${poles(teal, 5)}</svg></g>
           <g class="ink">${a}</g><g class="ink">${b}</g>${reg}`);
@@ -130,30 +133,30 @@
       if (f.size === 'loud') {
         const W = tall ? 780 : 1440, H = tall ? 760 : 620, w = tall ? 1500 : 1440, h = high(f, w), y = tall ? 0 : 0;
         const rows = tall ? 3 : 2; let s = `<rect width="${W}" height="${H}" fill="#ff2a1a"/>`;
-        for (let k = 0; k < rows; k++) s += `<g transform="translate(${tall ? [-730, -330, 0][k] : 0} ${k * H / rows}) scale(1 ${H / rows / h})">${mark(f, 0, 0, w, k % 2 ? 'fill="#fff"' : 'fill="#000"')}</g>`;
+        for (let k = 0; k < rows; k++) s += `<g transform="translate(${tall ? [-730, -330, 0][k] : 0} ${k * H / rows}) scale(1 ${H / rows / h})">${mark(f, 0, 0, w, k % 2 ? 'fill="#fff"' : 'fill="#000"', 'card')}</g>`;
         return svg(W, H, s, 'preserveAspectRatio="xMidYMid slice"');
       }
       const W = tall ? 780 : 1100, H = tall ? 620 : 620;
       return svg(W, H, `<rect width="${W}" height="${H}" fill="#ffe235"/><path d="M0 0L${W} ${H}M${W} 0L0 ${H}" stroke="#000" stroke-width="5"/>
-        <rect x="${W / 2 - 150}" y="${H / 2 - 56}" width="300" height="112" fill="#000" transform="translate(12 12)"/><rect x="${W / 2 - 150}" y="${H / 2 - 56}" width="300" height="112" fill="#fff" stroke="#000" stroke-width="5"/>${mark(f, W / 2 - 120, H / 2 - 28, 240, 'fill="#000"')}`, 'preserveAspectRatio="xMidYMid slice"');
+        <rect x="${W / 2 - 150}" y="${H / 2 - 56}" width="300" height="112" fill="#000" transform="translate(12 12)"/><rect x="${W / 2 - 150}" y="${H / 2 - 56}" width="300" height="112" fill="#fff" stroke="#000" stroke-width="5"/>${mark(f, W / 2 - 120, H / 2 - 28, 240, 'fill="#000"', 'card')}`, 'preserveAspectRatio="xMidYMid slice"');
     },
 
     shishe(f, tall) {
-      const [w, h] = box(f);
-      return `<span class="slab">${svg(w, h, mark(f, 0, 0, w, 'class="frost"', 'Vazirmatn'))}</span>`;
+      const [w, h] = box(f, 'Vazir');
+      return `<span class="slab">${svg(w, h, mark(f, 0, 0, w, 'class="frost"', 'Vazir'))}</span>`;
     },
 
     krom(f, tall) {
-      const loud = f.size === 'loud', W = tall ? 780 : 1200, H = tall ? 600 : 620, w = loud ? (tall ? 720 : 1080) : (tall ? 330 : 360), h = high(f, w), x = (W - w) / 2, y = (H - h) / 2 - (loud ? 6 : 20);
+      const loud = f.size === 'loud', W = tall ? 780 : 1200, H = tall ? 600 : 620, w = loud ? (tall ? 660 : 940) : (tall ? 420 : 500), h = high(f, w, 'Baloo'), x = (W - w) / 2, y = (H - h) / 2 - (loud ? 20 : 34), px = n => pen(f, w, n, 'Baloo');
       const star = (cx, cy, r, o = 1) => `<g transform="translate(${cx} ${cy})" opacity="${o}"><path fill="#fff" d="M0 ${-r}Q${r * .06} ${-r * .06} ${r} 0Q${r * .06} ${r * .06} 0 ${r}Q${-r * .06} ${r * .06} ${-r} 0Q${-r * .06} ${-r * .06} 0 ${-r}"/><circle r="${r * .5}" fill="url(#glow)"/></g>`;
       return svg(W, H, `<defs><linearGradient id="chr${f.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#cfdcff"/><stop offset=".46" stop-color="#6f83d8"/><stop offset=".5" stop-color="#0c1140"/><stop offset=".56" stop-color="#4c5fc4"/><stop offset=".78" stop-color="#f3d9ff"/><stop offset="1" stop-color="#fff"/></linearGradient>
         <radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff0"/></radialGradient>
         <radialGradient id="sky${f.id}" cx=".5" cy="1.05" r="1.1"><stop offset="0" stop-color="#ffd7f4"/><stop offset=".3" stop-color="#8f9dff"/><stop offset=".62" stop-color="#2a36b8"/><stop offset="1" stop-color="#070a34"/></radialGradient></defs>
         <rect width="${W}" height="${H}" fill="url(#sky${f.id})"/>
         <g fill="none" stroke="#cfe0ff" stroke-opacity=".35" stroke-width="2">${[0, 1, 2, 3, 4, 5, 6].map(k => `<path d="M0 ${H * .66 + k * k * 6.2}H${W}"/>`).join('')}${[-7, -5, -3, -1, 1, 3, 5, 7].map(k => `<path d="M${W / 2 + k * 40} ${H * .66}L${W / 2 + k * 230} ${H}"/>`).join('')}</g>
-        <g transform="translate(0 ${h * .05})">${mark(f, x, y, w, 'fill="#05072a" stroke="#05072a" stroke-width="16" stroke-linejoin="round"')}</g>
-        ${mark(f, x, y, w, `fill="#e9efff" stroke="#e9efff" stroke-width="${loud ? 7 : 9}" stroke-linejoin="round"`)}${mark(f, x, y, w, `fill="url(#chr${f.id})"`)}
-        ${loud ? star(x + w * .985, y - h * .04, tall ? 52 : 66) + star(x + w * .1, y + h * .96, tall ? 26 : 36, .9) : star(W / 2 + w * .52, y - 6, 66) + star(W * .16, H * .22, 18, .8) + star(W * .8, H * .3, 14, .7) + star(W * .3, H * .12, 10, .7)}`, 'preserveAspectRatio="xMidYMid slice"');
+        <g transform="translate(0 ${h * .05})">${mark(f, x, y, w, `fill="#05072a" stroke="#05072a" stroke-width="${px(loud ? 20 : 12)}" stroke-linejoin="round"`, 'Baloo')}</g>
+        ${mark(f, x, y, w, `fill="#e9efff" stroke="#e9efff" stroke-width="${px(loud ? 9 : 5)}" stroke-linejoin="round"`, 'Baloo')}${mark(f, x, y, w, `fill="url(#chr${f.id})"`, 'Baloo')}
+        ${loud ? star(x + w * 1.01, y - h * .2, tall ? 44 : 60) + star(x + w * .03, y - h * .02, tall ? 20 : 28, .9) : star(x + w * 1.08, y - h * .55, 50) + star(W * .16, H * .22, 18, .8) + star(W * .8, H * .3, 14, .7) + star(W * .3, H * .12, 10, .7)}`, 'preserveAspectRatio="xMidYMid slice"');
     }
   };
   window.PLACE = { hills, poles };
