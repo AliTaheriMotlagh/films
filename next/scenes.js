@@ -247,7 +247,7 @@
     moj(f, tall) {
       const loud = f.size === 'loud', W = tall ? 780 : 1440, H = tall ? 940 : 860, C = ['#57163b', '#d8352a', '#ff8420', '#ffc62e', '#ffdfe0', '#57163b'];
       if (loud) {
-        const w = tall ? 560 : 900, h = high(f, w, 'Moj'), x = (W - w) / 2, y = (H - h) / 2, S = [900, 660, 460, 300, 170, 60].map(n => n * (tall ? .62 : .8));
+        const w = tall ? 560 : 900, h = high(f, w, 'Moj'), x = (W - w) / 2, y = (H - h) / 2, S = [880, 640, 440, 280, 150, 38].map(n => n * (tall ? .62 : .8));
         return svg(W, H, `<rect width="${W}" height="${H}" fill="#1f8a80"/>${[1180, 1000].map((n, k) => mark(f, x, y, w, `fill="none" stroke="${['#ffc62e', '#1f8a80'][k]}" stroke-width="${pen(f, w, n * (tall ? .62 : .8), 'Moj').toFixed(0)}" stroke-linejoin="round"`, 'Moj')).join('')}
           ${S.map((n, k) => mark(f, x, y, w, `fill="${C[k]}" stroke="${C[k]}" stroke-width="${pen(f, w, n * .5, 'Moj').toFixed(0)}" stroke-linejoin="round"`, 'Moj')).join('')}${mark(f, x, y, w, 'fill="#fff3d6"', 'Moj')}`, 'preserveAspectRatio="xMidYMid slice"');
       }
