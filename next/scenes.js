@@ -6,7 +6,7 @@
   const safe = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
 
   // تیتر فیلم در یک قاب به پهنای w. اگر تیتراژ برداری نباشد خود اسم نوشته می‌شود
-  const WEB = { card: 'Lalezar', Moj: 'Lalezar', Gulzar: 'Markazi', Thin: 'Vazirmatn', Vazir: 'Vazirmatn' };
+  const WEB = { card: 'Lalezar', Changa: 'Kufi', Moj: 'Lalezar', Gulzar: 'Markazi', Thin: 'Vazirmatn', Vazir: 'Vazirmatn' };
   // font: اگه همون اسم با حرف‌های کامل توی FACES باشه، به جای نوشته‌ی بریده‌ی تیتراژ اون میاد
   const shape = (f, font) => (FACES[font] || {})[f.mark] || MARKS[f.mark];
   const box = (f, font) => (shape(f, font) || { box: [f.title.length * 62 + 60, 150] }).box;
@@ -215,7 +215,7 @@
           ${[X + e * .8, W - X - e * .8].map(cx => petals(cx, H / 2, e * .42, 8, turq) + `<circle cx="${cx}" cy="${H / 2}" r="${e * .09}" fill="${gold}"/>`).join('')}
           ${mark(f, (W - w) / 2, (H - h) / 2, w, `fill="${milk}" stroke="${lapis}" stroke-width="${pen(f, w, 9, 'Katibeh')}" paint-order="stroke" stroke-linejoin="round"`, 'Katibeh')}`;
       } else {
-        const w = 390, h = high(f, w, 'Katibeh'), R = 356;
+        const w = tall ? 390 : 362, h = high(f, w, 'Katibeh'), R = tall ? 356 : 330;
         middle = `<path d="${star(W / 2, H / 2, R, .86, 16)}" fill="${gold}" stroke="${milk}" stroke-width="8" stroke-linejoin="round"/><path d="${star(W / 2, H / 2, R * .9, .86, 16)}" fill="${turq}"/><g opacity=".9">${petals(W / 2, H / 2, R * .82, 16, milk)}</g>
           <circle cx="${W / 2}" cy="${H / 2}" r="${R * .66}" fill="${lapis}" stroke="${milk}" stroke-width="7"/>${mark(f, (W - w) / 2, (H - h) / 2, w, `fill="${milk}"`, 'Katibeh')}`;
       }

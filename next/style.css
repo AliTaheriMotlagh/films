@@ -10,7 +10,6 @@
 @font-face{font-family:Baloo;src:url(fonts/baloo-fa.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FEFC}
 @font-face{font-family:Playpen;src:url(fonts/playpen-fa.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FEFC}
 @font-face{font-family:Kufi;src:url(fonts/kufi-fa.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FEFC}
-@font-face{font-family:Changa;src:url(fonts/changa-fa.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FEFC}
 @font-face{font-family:Katibeh;src:url(fonts/katibeh-fa.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FEFC}
 
 /* ── پایه ── */
@@ -136,11 +135,11 @@ dl{display:flex;flex-wrap:wrap;gap:6px 28px}dl div{display:flex;gap:8px}dt{opaci
 [data-s=krom] #bar{border-radius:99px;padding:0 10px;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #5e6bb0,0 10px 24px #1b225b66}[data-s=krom] #bar button{font-size:16px;font-weight:600}[data-s=krom] #bar [aria-pressed=true]{background:#0d1242;color:#a9f4ff}
 
 /* ── ۷. وی‌اچ‌اس ── */
-[data-s=vhs]{--bg:#0a0a10;--ink:#eef0ff;--f:Changa;--bar:#14141f;--barink:#c9cdf0;color-scheme:dark}
+[data-s=vhs]{--bg:#0a0a10;--ink:#eef0ff;--f:Vazirmatn;--bar:#14141f;--barink:#c9cdf0;color-scheme:dark}
 [data-s=vhs] h1{font-weight:700}
 [data-s=vhs] .film{max-width:min(1240px,140svh);margin:0 auto 52px;padding:0 max(3vw,14px)}
 [data-s=vhs] .art{border-radius:clamp(20px,3vw,40px);overflow:hidden;box-shadow:0 0 0 2px #2c2c40,0 0 70px #2231ff4d}[data-s=vhs] .art svg{overflow:hidden}
-[data-s=vhs] .info{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:20px 10px 0}[data-s=vhs] .watch{margin-inline-start:auto;background:#ff2440;color:#16000a;font-weight:800}[data-s=vhs] .en{font-family:Vazirmatn;font-weight:600}[data-s=vhs] .note{flex-basis:100%;max-width:none}
+[data-s=vhs] .info{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:20px 10px 0}[data-s=vhs] .watch{margin-inline-start:auto;background:#ff2440;color:#16000a;font-weight:800}[data-s=vhs] .en{font-weight:600}[data-s=vhs] .note{flex-basis:100%;max-width:none}
 [data-s=vhs] #bar{border:2px solid #3b3f78}[data-s=vhs] #bar button{font-weight:600;font-size:15px}[data-s=vhs] #bar [aria-pressed=true]{background:#1220d8;color:#fff}
 @media(prefers-reduced-motion:no-preference){[data-s=vhs] .split{animation:jit 3.1s steps(1) infinite}[data-s=vhs] .snow{animation:roll 5.5s linear infinite}}
 @keyframes jit{0%,91%,to{transform:none}92%{transform:translate(9px,0)}94%{transform:translate(-6px,2px)}96%{transform:translate(3px,-2px)}}
@@ -149,7 +148,7 @@ dl{display:flex;flex-wrap:wrap;gap:6px 28px}dl div{display:flex;gap:8px}dt{opaci
 /* ── ۸. نئون ── */
 [data-s=neon]{--bg:#0c0710;--ink:#ffe9f3;--f:Vazirmatn;--bar:#150c1af2;--barink:#d9bfd0;--focus:#19d3ff;color-scheme:dark}
 [data-s=neon] header{position:absolute;inset:0 0 auto}[data-s=neon] h1{font-weight:400;color:#d6f8ff;text-shadow:0 0 6px #19d3ff,0 0 22px #19d3ff}[data-s=neon] #logo svg{filter:drop-shadow(0 0 5px #ff2a7f) drop-shadow(0 0 14px #ff2a7f)}
-[data-s=neon] .art svg{height:clamp(460px,74svh,860px);overflow:hidden}
+[data-s=neon] .art svg{height:max(400px,47vw);overflow:hidden}
 [data-s=neon] .info{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 30px;padding:0 16px 64px;margin-top:-8px;font-weight:300}[data-s=neon] dt{opacity:.8}[data-s=neon] dd{font-weight:500}[data-s=neon] .en{letter-spacing:.04em}
 [data-s=neon] .watch{border:2.5px solid #ffd9e8;border-radius:99px;box-shadow:0 0 6px #ff2a7f,0 0 20px #ff2a7f,inset 0 0 14px #ff2a7f99;text-shadow:0 0 10px #ff2a7f;font-weight:500}[data-s=neon] .note{flex-basis:100%;max-width:none;text-align:center;opacity:.85}
 [data-s=neon] #bar{border:2px solid #ffc9de;border-radius:99px;padding:0 10px;box-shadow:0 0 6px #ff2a7f,0 0 22px #ff2a7f88}[data-s=neon] #bar button{font-size:15px;font-weight:400}[data-s=neon] #bar [aria-pressed=true]{color:#fff;font-weight:600;text-shadow:0 0 6px #19d3ff,0 0 16px #19d3ff}
@@ -160,7 +159,7 @@ dl{display:flex;flex-wrap:wrap;gap:6px 28px}dl div{display:flex;gap:8px}dt{opaci
 [data-s=kashi]{--bg:#fbf4e2;--ink:#12308f;--f:Katibeh;--bar:#12308f;--barink:#fbf4e2}
 [data-s=kashi] body{font-size:22px;line-height:1.5}
 [data-s=kashi] header{background:#12308f;color:#fbf4e2;border-bottom:8px solid #e5a92f;padding-block:12px}[data-s=kashi] h1{font-size:clamp(28px,3.2vw,42px)}
-[data-s=kashi] .art svg{height:clamp(420px,58vw,min(760px,82svh));overflow:hidden}
+[data-s=kashi] .art svg{height:max(420px,46vw);overflow:hidden}
 [data-s=kashi] .info{display:grid;justify-items:center;gap:10px;padding:26px 16px 44px;text-align:center;border-top:8px solid #e5a92f}[data-s=kashi] .en{font:600 17px Vazirmatn}[data-s=kashi] dl{justify-content:center;font-size:26px}[data-s=kashi] dt{opacity:.8}
 [data-s=kashi] .watch{background:#0d6d70;color:#fff;font-size:26px;font-weight:400;padding:4px 44px;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%)}[data-s=kashi] .note{font-size:20px;opacity:1}
 [data-s=kashi] #bar{border:3px solid #e5a92f}[data-s=kashi] #bar button{font-size:20px}[data-s=kashi] #bar [aria-pressed=true]{background:#e5a92f;color:#12205c}
@@ -178,7 +177,7 @@ dl{display:flex;flex-wrap:wrap;gap:6px 28px}dl div{display:flex;gap:8px}dt{opaci
 
 /* ── ۱۱. گرادیان ── */
 [data-s=aura]{--bg:#ffb38a;--ink:#160a12;--f:Vazirmatn;--bar:#160a12;--barink:#f3dfe4}
-[data-s=aura] body{background:none;isolation:isolate}
+[data-s=aura]{background:#ffc2a3}[data-s=aura] body{background:none;isolation:isolate}
 [data-s=aura] body::before,[data-s=aura] body::after{content:"";position:fixed;inset:-12vmax;z-index:-2;background:radial-gradient(46vmax 42vmax at 22% 24%,#ff6a2b,#ff6a2b00 72%),radial-gradient(50vmax 44vmax at 80% 22%,#c9a7ff,#c9a7ff00 72%),radial-gradient(52vmax 46vmax at 72% 82%,#ffe07a,#ffe07a00 72%),radial-gradient(48vmax 46vmax at 24% 82%,#ff7fb6,#ff7fb600 74%),#ffc2a3}
 [data-s=aura] body::after{z-index:-1;inset:0;background:url(img/grain.png);mix-blend-mode:multiply;opacity:.8;pointer-events:none}
 [data-s=aura] h1{font-weight:400}[data-s=aura] header{position:absolute;inset:0 0 auto}
@@ -194,7 +193,10 @@ dl{display:flex;flex-wrap:wrap;gap:6px 28px}dl div{display:flex;gap:8px}dt{opaci
 [data-s=moj]{--bg:#fff3d6;--ink:#57163b;--f:Lalezar;--bar:#57163b;--barink:#ffdfe0}
 [data-s=moj] body{font-size:20px}
 [data-s=moj] header{background:#ffc62e}[data-s=moj] h1{font-size:clamp(26px,3vw,40px)}
-[data-s=moj] .art svg{height:clamp(440px,60vw,min(820px,84svh));overflow:hidden}
+[data-s=moj] .art svg{height:max(440px,48vw);overflow:hidden}
 [data-s=moj] .info{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 30px;padding:24px 16px 34px}[data-s=moj] dt{opacity:.85}[data-s=moj] dd{font-weight:400}
 [data-s=moj] .watch{background:#d8352a;color:#fff;font-size:24px;font-weight:400;border-radius:99px;padding:6px 32px;box-shadow:0 0 0 6px #ffc62e,0 0 0 12px #57163b;margin:14px}[data-s=moj] .note{flex-basis:100%;max-width:none;text-align:center;font-size:17px;opacity:1}
 [data-s=moj] #bar{border-radius:99px;padding:0 10px;box-shadow:0 0 0 5px #ff8420}[data-s=moj] #bar button{font-size:18px}[data-s=moj] #bar [aria-pressed=true]{background:#ffc62e;color:#57163b}
+
+/* روی گوشی، قاب نقاشی کامل دیده بشه */
+@media(max-width:700px){[data-s=neon] .art svg,[data-s=kashi] .art svg,[data-s=moj] .art svg{height:auto}}

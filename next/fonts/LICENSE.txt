@@ -7,7 +7,7 @@ Fonts in this folder are used under the SIL Open Font License, Version 1.1.
 - baloo-bhaijaan-2: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
 - playpen-sans-arabic: Copyright 2023 The Playpen Sans Project Authors (https://github.com/TypeTogether/Playpen-Sans)
 - noto-kufi-arabic: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
-- changa: Copyright 2018 The Changa Project Authors (https://github.com/googlefonts/changa-vf)
+- changa (film titles only, as outlines in marks.js): Copyright 2018 The Changa Project Authors (https://github.com/googlefonts/changa-vf)
 - katibeh: Copyright 2015, 2016 KB-Studio (www.k-b-studio.com), Lasse Fister, Eduardo Tunni
 - gulzar (film titles only, as outlines in marks.js): Copyright 2021 The Gulzar Project Authors (https://github.com/simoncozens/Gulzar)
 
