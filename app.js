@@ -63,9 +63,11 @@
     const y = player.querySelector('a'); y.hidden = !f.youtube; if (f.youtube) y.href = link(f);
     player.showModal();
   });
-  player.querySelector('button').onclick = () => player.close();
-  player.addEventListener('click', e => { if (e.target === player) player.close() });
-  player.addEventListener('close', () => { player.querySelector('.screen').innerHTML = '' });
+  const stop = () => { player.querySelector('.screen').innerHTML = '' };   // صدا همون لحظه قطع بشه
+  const shut = () => { stop(); player.close() };
+  player.querySelector('button').onclick = shut;
+  player.addEventListener('click', e => { if (e.target === player) shut() });
+  player.addEventListener('close', stop);
 
   $('#channel').href = SITE.channel;
   draw();
