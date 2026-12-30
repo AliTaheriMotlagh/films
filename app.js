@@ -15,13 +15,46 @@
         ${f.adult ? '<p class="note">برای بالای ۱۸ سال. یوتیوب قبل از پخش می‌خواد وارد حسابت بشی.</p>' : ''}
       </div>
     </article>`).join('');
-  $('#jozve ol').innerHTML = JOZVE.map(n => `
-    <li><a href="jozve/${esc(n.id)}.html"><b>${esc(n.title)}</b> <span>${esc(n.about)}</span></a></li>`).join('');
+
+  // جزوه‌ها، با جایی که هر کسی تا حالا خونده و نکته‌هایی که برداشته
+  const { fa, plain } = STORE;
+  const shelf = () => {
+    const went = STORE.get('jozve-last', {}) || {}, picked = STORE.all();
+    $('#jozve ol').innerHTML = JOZVE.map(n => {
+      const p = Math.min(100, +went[n.id]?.p || 0), q = picked.filter(h => h.n === n.id).length, t = [p > 6 && (p > 95 ? 'خوندیش' : fa(p) + '٪ خوندی'), q && fa(q) + ' نکته'].filter(Boolean).join('، ');
+      return `
+    <li><a href="jozve/${esc(n.id)}.html"><b>${esc(n.title)}</b> <span>${esc(n.about)}${t ? `<small class="went" style="--p:${p}%">${t}</small>` : ''}</span></a></li>`;
+    }).join('');
+    const b = $('#picked'); b.hidden = !picked.length; b.textContent = `نکته‌های من (${fa(picked.length)})`; if (picked.length) b.href = `jozve/${picked[picked.length - 1].n}.html#nokte`;
+  };
+  shelf(); addEventListener('pageshow', e => { if (e.persisted) shelf() });   // برگشتن از جزوه با دکمه‌ی مرورگر
+
+  // جست‌وجو: متن جزوه‌ها فقط وقتی کسی بخواد بگرده گرفته می‌شه
+  const find = $('#find'), found = $('.found'); let books;
+  const load = () => books ||= Promise.all(JOZVE.map(async n => {
+    const d = new DOMParser().parseFromString(await (await fetch(`jozve/${n.id}.html`)).text(), 'text/html'); let h = '';
+    return STORE.lines(d.querySelector('.sheet')).map((e, b) => { const t = e.textContent.trim(); if (/^H/.test(e.tagName)) h = t; return { n, b, t, h, k: plain(t) } });
+  })).then(a => a.flat()).catch(e => { books = null; throw e });
+  let ask = 0;
+  const search = async () => {
+    const mine = ++ask, words = plain(find.value).trim().split(/\s+/).filter(w => w.length > 1); if (!words.length) { found.innerHTML = ''; return }
+    let hits; try { hits = (await load()).filter(l => words.every(w => l.k.includes(w))) } catch (e) { if (mine === ask) found.innerHTML = '<p>جزوه‌ها باز نشدن؛ اینترنتت رو نگاه کن و دوباره بزن.</p>'; return }
+    if (mine !== ask) return;
+    const line = l => { const at = l.k.indexOf(words[0]), a = Math.max(0, at - 50), z = Math.min(l.t.length, at + words[0].length + 90); return (a ? '…' : '') + esc(l.t.slice(a, at)) + '<mark>' + esc(l.t.slice(at, at + words[0].length)) + '</mark>' + esc(l.t.slice(at + words[0].length, z)) + (z < l.t.length ? '…' : '') };
+    found.innerHTML = hits.length ? `<p>${fa(hits.length)} خط پیدا شد${hits.length > 30 ? '، سی تای اولش' : ''}:</p><ul>${hits.slice(0, 30).map(l => `<li><a href="jozve/${l.n.id}.html#b${l.b}">${line(l)}<small>${esc(l.n.title)}${l.h && l.h !== l.t ? '، ' + esc(l.h) : ''}</small></a></li>`).join('')}</ul>` : '<p>چیزی پیدا نشد؛ یه کلمه‌ی کوتاه‌تر امتحان کن.</p>';
+  };
+  find.addEventListener('focus', () => load().catch(() => {}), { once: true }); let typing; find.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(search, 160) });
+
+  // تیتراژ آخر؛ خودش از روی فهرست‌ها ساخته می‌شه
+  const rows = [...FILMS.map((f, i) => [i ? '' : 'فیلم‌ها', f.title]), ['جزوه‌ها', fa(JOZVE.length) + ' تا'], ['استایل‌ها', fa(STYLES.LIST.length) + ' تا، مثل ' + fa(24) + ' فریم در ثانیه']];
+  $('.the-end').innerHTML = `<p class="fin">پایان</p><dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p><button type="button" id="again">دوباره از اول، با صدا</button><a href="#films" id="up">برگرد بالا</a></p>`;
+  $('#again').onclick = () => INTRO.play({ loud: true });
+  $('#up').onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) };
 
   STYLES.painters.push(s => FILMS.forEach((f, i) => { $(`#film-${CSS.escape(f.id)} .art`).innerHTML = SCENES[s](f, phone.matches, i) }));
   phone.addEventListener('change', STYLES.draw);
   addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || $('#player').open) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || window.INTRO?.on) return;
     if (e.key === 'ArrowLeft') STYLES.step(1); else if (e.key === 'ArrowRight') STYLES.step(-1);
   });
 

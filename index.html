@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-s="titr">
+<html lang="fa" dir="rtl" data-s="titr" data-home>
 <head>
 <meta charset="utf-8">
 <title>علی طاهری</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="دو فیلم کوتاه: همشهری، بهار ۱۴۰۲ و یه چیز کوچیک، زمستان ۱۴۰۱. و جزوه‌ی کلاس‌هایی که رفتم.">
 <link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
 <meta property="og:title" content="علی طاهری">
 <meta property="og:description" content="دو فیلم کوتاه: همشهری، بهار ۱۴۰۲ و یه چیز کوچیک، زمستان ۱۴۰۱. و جزوه‌ی کلاس‌هایی که رفتم.">
 <meta property="og:url" content="https://alitaherimotlagh.github.io/films/">
 <meta property="og:image" content="https://alitaherimotlagh.github.io/films/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script src="first.js?v=8"></script>
-<link rel="stylesheet" href="style.css?v=7">
-<link rel="stylesheet" href="jozve.css?v=8">
+<link rel="canonical" href="https://alitaherimotlagh.github.io/films/">
+<script src="first.js?v=9"></script>
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="jozve.css?v=9">
+<link rel="stylesheet" href="cinema.css?v=9">
 </head>
 <body>
+<a class="skip-to" href="#films">رفتن به فیلم‌ها</a>
 <header>
   <button id="logo" aria-label="رفتن به استایل بعدی" title="استایل بعدی"></button>
   <h1 class="name">علی طاهری</h1>
@@ -26,19 +30,28 @@
   <section id="jozve" aria-labelledby="jozve-title">
     <h2 id="jozve-title">جزوه‌ها</h2>
     <p>یک کلاس رفتم، اینم جزوه‌ش</p>
+    <div class="find" role="search">
+      <input type="search" id="find" placeholder="توی همه‌ی جزوه‌ها بگرد" aria-label="جست‌وجو توی همه‌ی جزوه‌ها" autocomplete="off">
+      <a id="picked" hidden></a>
+      <div class="found" aria-live="polite"></div>
+    </div>
     <ol></ol>
   </section>
+  <section class="the-end" aria-label="تیتراژ آخر"></section>
 </main>
 <nav id="bar" aria-label="استایل سایت"></nav>
 <dialog id="player" aria-label="پخش فیلم">
   <div class="screen"></div>
   <p><a target="_blank" rel="noopener">باز کردن در یوتیوب</a><button type="button">بستن</button></p>
 </dialog>
-<script src="styles.js?v=8"></script>
-<script src="marks.js?v=7"></script>
-<script src="films.js?v=7"></script>
-<script src="jozve/list.js?v=7"></script>
-<script src="scenes.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="styles.js?v=9"></script>
+<script src="marks.js?v=9"></script>
+<script src="films.js?v=9"></script>
+<script src="jozve/list.js?v=9"></script>
+<script src="jozve/store.js?v=9"></script>
+<script src="scenes.js?v=9"></script>
+<script src="scenes2.js?v=9"></script>
+<script src="app.js?v=9"></script>
+<script src="intro.js?v=9"></script>
 </body>
 </html>

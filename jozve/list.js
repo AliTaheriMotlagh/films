@@ -13,6 +13,7 @@ window.JOZVE = [
   { id: 'acting',     title: 'بازیگری مقابل دوربین', about: 'تکلیف ده جلسه' },
   { id: 'writing',    title: 'نویسندگی',             about: 'هر روز ۱۵ دقیقه' },
   { id: 'screenplay', title: 'فیلمنامه‌نویسی',        about: 'ساختار، در چهار جلسه' },
+  { id: 'script-steps', title: 'مراحل نوشتن فیلمنامه', about: 'از فکر اولیه تا خلاصه‌ی ۴ صفحه‌ای' },
   { id: 'directing',  title: 'کارگردانی',            about: 'سِن، دوربین، معنا' },
   { id: 'short-film', title: 'فیلم کوتاه',           about: 'از قصه تا سیناپسیس' },
   { id: 'filmmaking', title: 'فیلم‌سازی',             about: 'ایده، ایدئولوژی، کلیشه' }

@@ -6,7 +6,7 @@
   const safe = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
 
   // تیتر فیلم در یک قاب به پهنای w. اگر تیتراژ برداری نباشد خود اسم نوشته می‌شود
-  const WEB = { card: 'Lalezar', Changa: 'Kufi', Naskh: 'Markazi', Moj: 'Lalezar', Gulzar: 'Markazi', Thin: 'Vazirmatn', Vazir: 'Vazirmatn' };
+  const WEB = { card: 'Lalezar', Changa: 'Kufi', Naskh: 'Markazi', Moj: 'Lalezar', Gulzar: 'Markazi', Thin: 'Vazirmatn', Vazir: 'Vazirmatn', Noir: 'Rakkas', Ruqaa: 'Ruqaa', Western: 'Jomhuria', Marhey: 'Marhey', Space: 'Changa', Kufi: 'Kufi' };
   // font: اگه همون اسم با حرف‌های کامل توی FACES باشه، به جای نوشته‌ی بریده‌ی تیتراژ اون میاد
   const shape = (f, font) => (FACES[font] || {})[f.mark] || MARKS[f.mark];
   const box = (f, font) => (shape(f, font) || { box: [f.title.length * 62 + 60, 150] }).box;
@@ -257,5 +257,5 @@
       return svg(W, H, `<rect width="${W}" height="${H}" fill="#57163b"/>${g}<path d="${ring(262, 26, 10, 2.9)}" fill="#fff3d6"/>${mark(f, (W - w) / 2, (H - h) / 2, w, 'fill="#57163b"', 'Moj')}`, 'preserveAspectRatio="xMidYMid slice"');
     }
   };
-  window.PLACE = { hills, poles };
+  window.DRAW = { svg, mark, high, box, pen, rnd, safe, hills, poles, FA, id: () => 'z' + uid++ };   // برای scenes2.js
 }
