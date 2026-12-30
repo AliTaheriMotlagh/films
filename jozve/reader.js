@@ -5,7 +5,7 @@
   const calm = matchMedia('(prefers-reduced-motion:reduce)'), touch = matchMedia('(pointer:coarse)'), framed = window.top !== window.self;
   const COLORS = ['زرد', 'صورتی', 'سبز', 'آبی'];
   const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  let notes = all(), color = STORE.get('jozve-color', 1), marker = false;
+  let notes = all(), color = STORE.get('jozve-color', 1), marker = false, fresh = null;
 
   // ── نوار ابزار پایین صفحه ──
   const bar = document.createElement('div'); bar.id = 'tools'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'ابزار خوندن');
@@ -26,7 +26,7 @@
     while (n = w.nextNode()) { const a = Math.max(s - at, 0), z = Math.min(e - at, n.length); if (a < z) todo.push([n, a, z]); at += n.length }
     todo.forEach(([n, a, z], i) => {
       if (z < n.length) n.splitText(z); if (a) n = n.splitText(a);
-      const m = document.createElement('mark'); m.dataset.h = h.id; m.className = 'c' + h.c + (i ? '' : ' a') + (i === todo.length - 1 ? ' z' + (h.t ? ' has' : '') : ''); n.before(m); m.append(n);
+      const m = document.createElement('mark'); m.dataset.h = h.id; m.className = 'c' + h.c + (h.id === fresh ? ' new' : '') + (i ? '' : ' a') + (i === todo.length - 1 ? ' z' + (h.t ? ' has' : '') : ''); n.before(m); m.append(n);
     });
   };
   // اگه متن جزوه بعداً عوض شده باشه، نکته رو از روی خود جمله پیدا می‌کنه
@@ -54,7 +54,7 @@
     const hit = notes.filter(h => h.n === note && h.parts.some(a => parts.some(p => p.b === a.b && p.s < a.e && a.s < p.e)));
     hit.forEach(h => h.parts.forEach(a => { const p = parts.find(p => p.b === a.b && p.s < a.e && a.s < p.e); if (p) { p.s = Math.min(p.s, a.s); p.e = Math.max(p.e, a.e); p.q = rows[p.b].textContent.slice(p.s, p.e) } else parts.push(a) }));   // روی هم افتادن: یکی می‌شن
     const h = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n: note, c, t: hit.map(x => x.t).filter(Boolean).join('\n'), at: Date.now(), parts: parts.sort((a, b) => a.b - b.b) };
-    notes = notes.filter(x => !hit.includes(x)).concat(h); color = c; STORE.set('jozve-color', c); keep(); return h;
+    notes = notes.filter(x => !hit.includes(x)).concat(h); color = c; STORE.set('jozve-color', c); fresh = h.id; keep(); fresh = null; return h;
   };
   const drop = h => { const was = notes; notes = notes.filter(x => x.id !== h.id); keep(); say('نکته پاک شد.', ['برگردون', () => { notes = was; keep() }]) };
   const quote = h => h.parts.map(p => p.q).join('\n');
@@ -98,7 +98,7 @@
   });
   addEventListener('pointerup', e => { if (!marker || pop.contains(e.target) || bar.contains(e.target)) return; setTimeout(() => { const s = getSelection(); if (s.rangeCount && !s.isCollapsed && sheet.contains(s.getRangeAt(0).commonAncestorContainer)) { const p = partsOf(s.getRangeAt(0)); if (p.length) add(p); s.removeAllRanges() } }, 30) });
   addEventListener('pointerdown', e => { if (!pop.hidden && cur && !pop.contains(e.target) && !e.target.closest('mark[data-h]')) hide() });
-  addEventListener('keydown', e => { if (e.key === 'Escape') { hide(); if (marker) $('.pen', bar).click(); else if (root.classList.contains('hall')) $('.hall', bar).click() } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { hide(); if (marker) $('.pen', bar).click(); else if (root.classList.contains('hall')) $('button.hall', bar).click() } });
 
   // ── پنجره‌ها ──
   const box = (cls, name) => { const d = document.createElement('dialog'); d.className = 'say ' + cls; d.setAttribute('aria-label', name); document.body.append(d); d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x')) d.close() }); return d };
@@ -170,7 +170,7 @@
   let lit = -1;
   const light = () => { if (!root.classList.contains('hall')) return; const mid = innerHeight * .42; let best = 0, d = 1e9; rows.forEach((r, i) => { const b = r.getBoundingClientRect(), q = b.top > mid ? b.top - mid : b.bottom < mid ? mid - b.bottom : 0; if (q < d) { d = q; best = i } }); if (best !== lit) { rows[lit]?.classList.remove('lit'); rows[lit = best].classList.add('lit') } };
   const hall = () => {
-    const on = root.classList.toggle('hall'); $('.hall', bar).setAttribute('aria-pressed', on); $('.hall span', bar).textContent = on ? 'روشن کن' : 'چراغ‌ها';
+    const on = root.classList.toggle('hall'); $('button.hall', bar).setAttribute('aria-pressed', on); $('button.hall span', bar).textContent = on ? 'روشن کن' : 'چراغ‌ها';
     if (on) { lit = -1; light(); if (sheet.getBoundingClientRect().top > innerHeight * .4) jump(0); say('چراغ‌ها خاموش شد؛ اسکرول کن، نور باهات میاد.') } else { rows[lit]?.classList.remove('lit'); lit = -1 }
   };
 
@@ -202,8 +202,9 @@
     const shade = g.createLinearGradient(0, 560, 0, 1210); shade.addColorStop(0, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(0,0,0,.72)'); g.fillStyle = shade; g.fillRect(0, 0, W, H);
     g.fillStyle = '#000'; g.fillRect(0, 0, W, 140); g.fillRect(0, H - 140, W, 140);
     g.direction = 'rtl'; g.textAlign = 'center'; g.lineJoin = 'round'; let z = 62, L;
-    const fold = () => { g.font = `600 ${z}px Vazirmatn, Tahoma, sans-serif`; L = []; for (const p of t.split('\n')) { let l = ''; for (const w of p.trim().split(/\s+/)) { if (l && g.measureText(l + ' ' + w).width > W - 150) { L.push(l); l = w } else l = l ? l + ' ' + w : w } L.push(l) } };
+    const fold = (most = W - 150) => { g.font = `600 ${z}px Vazirmatn, Tahoma, sans-serif`; L = []; for (const p of t.split('\n')) { let l = ''; for (const w of p.trim().split(/\s+/)) { if (l && g.measureText(l + ' ' + w).width > most) { L.push(l); l = w } else l = l ? l + ' ' + w : w } L.push(l) } };
     do fold(); while (L.length * z * 1.62 > 720 && (z -= 4) > 26);
+    for (let n = L.length, m = W - 180; n > 1 && m > 480; m -= 30) { const was = L; fold(m); if (L.length > n) { L = was; break } }   // خط آخر یه کلمه‌ی تنها نمونه
     const most = Math.floor(760 / (z * 1.62)); if (L.length > most) L = [...L.slice(0, most - 1), L[most - 1] + '…'];
     L.forEach((l, i) => { const y = H - 190 - (L.length - 1 - i) * z * 1.62; g.strokeStyle = 'rgba(0,0,0,.9)'; g.lineWidth = z * .2; g.strokeText(l, W / 2, y); g.fillStyle = '#fff7d6'; g.fillText(l, W / 2, y) });
     g.font = '500 32px Vazirmatn, Tahoma, sans-serif'; g.fillStyle = '#cfcac0'; g.fillText(`جزوه‌ی ${titleOf(note)}، علی طاهری`, W / 2, H - 58);
@@ -214,8 +215,8 @@
     $('img', dStill).src = URL.createObjectURL(blob); $('.dl', dStill).onclick = () => file('نکته.png', blob, 'image/png'); if (can) $('.sh', dStill).onclick = () => navigator.share({ files: [f] }).catch(() => {});
   };
 
-  $('.pen', bar).onclick = e => { marker = !marker; e.currentTarget.setAttribute('aria-pressed', marker); root.classList.toggle('marking', marker); root.dataset.pen = color; hide(); if (marker) say('ماژیک دستته: روی هر خط بزن، یا روش بکش.') };
-  $('.list', bar).onclick = () => list(true); $('.look', bar).onclick = looks; $('.hall', bar).onclick = hall;
+  $('.pen', bar).onclick = e => { marker = !marker; e.currentTarget.setAttribute('aria-pressed', marker); root.classList.toggle('marking', marker); root.dataset.pen = color; hide(); if (marker) say('ماژیک دستته: روی هر خط بزن، یا روش بکش.'); else live.className = '' };
+  $('.list', bar).onclick = () => list(true); $('.look', bar).onclick = looks; $('button.hall', bar).onclick = hall;
   addEventListener('storage', e => { if (e.key === 'jozve-notes') { notes = all(); paint() } });   // همین جزوه توی یه زبانه‌ی دیگه هم بازه
   paint(); went(); if (location.hash === '#nokte') list(false);
 }
