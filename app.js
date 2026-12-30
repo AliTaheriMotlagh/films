@@ -41,7 +41,7 @@
     let hits; try { hits = (await load()).filter(l => words.every(w => l.k.includes(w))) } catch (e) { if (mine === ask) found.innerHTML = '<p>جزوه‌ها باز نشدن؛ اینترنتت رو نگاه کن و دوباره بزن.</p>'; return }
     if (mine !== ask) return;
     const line = l => { const at = l.k.indexOf(words[0]), a = Math.max(0, at - 50), z = Math.min(l.t.length, at + words[0].length + 90); return (a ? '…' : '') + esc(l.t.slice(a, at)) + '<mark>' + esc(l.t.slice(at, at + words[0].length)) + '</mark>' + esc(l.t.slice(at + words[0].length, z)) + (z < l.t.length ? '…' : '') };
-    found.innerHTML = hits.length ? `<p>${fa(hits.length)} خط پیدا شد${hits.length > 30 ? '، سی تای اولش' : ''}:</p><ul>${hits.slice(0, 30).map(l => `<li><a href="jozve/${l.n.id}.html#b${l.b}">${line(l)}<small>${esc(l.n.title)}${l.h && l.h !== l.t ? '، ' + esc(l.h) : ''}</small></a></li>`).join('')}</ul>` : '<p>چیزی پیدا نشد؛ یه کلمه‌ی کوتاه‌تر امتحان کن.</p>';
+    found.innerHTML = hits.length ? `<p>${fa(hits.length)} خط پیدا شد${hits.length > 30 ? '، سی تای اولش' : ''}:</p><div class="hits" role="list">${hits.slice(0, 30).map(l => `<div role="listitem"><a href="jozve/${l.n.id}.html#b${l.b}">${line(l)}<small>${esc(l.n.title)}${l.h && l.h !== l.t ? '، ' + esc(l.h) : ''}</small></a></div>`).join('')}</div>` : '<p>چیزی پیدا نشد؛ یه کلمه‌ی کوتاه‌تر امتحان کن.</p>';
     if (find.getBoundingClientRect().top > innerHeight * .4) $('.find').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); // نتیجه‌ها زیر نوار پایین گم نشن
   };
   find.addEventListener('focus', () => load().catch(() => {}), { once: true }); let typing; find.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(search, 160) });
