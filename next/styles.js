@@ -30,7 +30,7 @@ window.STYLES = (() => {
     if (!reel) return; const i = at();
     reel.querySelector('.which').innerHTML = `<b>${LIST[i][1]}</b> ${num(i + 1)} از ${num(LIST.length)}`;
     reel.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === root.dataset.s));
-    if (!reel.hidden) middle();
+    if (!reel.hidden) { middle(); if (reel.querySelector('.strip').contains(document.activeElement)) reel.querySelector('[aria-pressed=true]').focus({ preventScroll: true }) }
   };
   const close = () => { if (!reel || reel.hidden) return; const inside = reel.contains(document.activeElement); reel.hidden = true; opener.setAttribute('aria-expanded', false); if (inside) opener.focus({ preventScroll: true }) };
   const open = () => {

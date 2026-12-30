@@ -37,7 +37,7 @@ html.cinema body{visibility:hidden}html.hall-on body{visibility:visible;overflow
 .strip{overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
 .film-reel{--hole:repeating-linear-gradient(90deg,#0000 0 7px,#f4efe4 7px 19px,#0000 19px 26px);display:flex;gap:9px;width:max-content;padding:24px calc(50vw - 68px);background:var(--hole) 0 8px/26px 9px repeat-x,var(--hole) 0 calc(100% - 8px)/26px 9px repeat-x,#1d1712}
 .strip button{flex:none;width:136px;height:80px;border:0;padding:4px;background:linear-gradient(transparent 84%,var(--c) 84%),var(--a);color:var(--b);font-size:26px!important;line-height:1.4!important;overflow:hidden;display:grid;place-items:center}
-.strip button span{transform:translateY(-8%)}.strip button:focus-visible,.strip [aria-pressed=true]{outline:4px solid #ffd257;outline-offset:1px}
+.strip button span{transform:translateY(-8%)}.strip button:focus-visible{outline:3px solid #fff;outline-offset:1px}.strip [aria-pressed=true]{outline:4px solid #ffd257;outline-offset:1px}
 .say::backdrop{background:#000b}
 @media(max-width:560px){.film-reel{gap:7px;padding-inline:calc(50vw - 52px)}.strip button{width:104px;height:68px;font-size:21px!important}#styles .top button{padding:0 9px}#styles .which{min-width:0}#styles .prev,#styles .next{width:40px;padding:0}}
 @media(prefers-reduced-motion:no-preference){#styles{animation:reel-up .32s cubic-bezier(.2,.8,.2,1)}::view-transition-group(reel){animation:none}::view-transition-old(reel){display:none}::view-transition-new(reel){animation:none}}
@@ -82,8 +82,8 @@ html.cinema body{visibility:hidden}html.hall-on body{visibility:visible;overflow
 :is([data-s=noir],[data-s=samet],[data-s=sardar],[data-s=western],[data-s=negative],[data-s=kelaket],[data-s=tadvin],[data-s=faza],[data-s=gelim],[data-s=harart],[data-s=kaghaz],[data-s=badkonak]) .film h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 :is([data-s=noir],[data-s=samet],[data-s=sardar],[data-s=western],[data-s=negative],[data-s=kelaket],[data-s=tadvin],[data-s=faza],[data-s=gelim],[data-s=harart],[data-s=kaghaz],[data-s=badkonak]) .art svg{height:clamp(340px,50vw,calc(100svh - 190px));overflow:hidden}.film .art{overflow:hidden}.film .art .wide{overflow:visible}
 :is([data-s=noir],[data-s=samet],[data-s=sardar],[data-s=western],[data-s=negative],[data-s=kelaket],[data-s=tadvin],[data-s=faza],[data-s=gelim],[data-s=harart],[data-s=kaghaz],[data-s=badkonak]) .info{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 30px;padding:20px 16px 40px}
-:is([data-s=noir],[data-s=samet],[data-s=sardar],[data-s=western],[data-s=negative],[data-s=kelaket],[data-s=tadvin],[data-s=faza],[data-s=gelim],[data-s=harart],[data-s=kaghaz],[data-s=badkonak]) .note{flex-basis:100%;max-width:none;text-align:center;opacity:1}
-[data-s=gelim] .art svg,[data-s=tadvin] .art svg{height:auto;width:min(100%,calc((100svh - 190px)*1.76));margin:auto}
+:is([data-s=noir],[data-s=samet],[data-s=sardar],[data-s=western],[data-s=negative],[data-s=kelaket],[data-s=tadvin],[data-s=faza],[data-s=gelim],[data-s=harart],[data-s=kaghaz],[data-s=badkonak]) .note{text-align:center;opacity:1}
+[data-s=gelim] .art svg,[data-s=tadvin] .art svg{height:auto;width:min(100%,calc((100svh - 212px)*1.76));margin:auto}
 @media(max-width:700px){:is([data-s=noir],[data-s=samet],[data-s=sardar],[data-s=western],[data-s=negative],[data-s=kelaket],[data-s=tadvin],[data-s=faza],[data-s=gelim],[data-s=harart],[data-s=kaghaz],[data-s=badkonak]) .art svg{height:auto;width:100%;max-height:max(300px,calc(100svh - 195px))}}
 
 /* ── نوآر ── */
@@ -126,8 +126,8 @@ html.cinema body{visibility:hidden}html.hall-on body{visibility:visible;overflow
 @media(max-width:560px){[data-s=sardar] #jozve,[data-s=sardar] .cover{border-width:24px}[data-s=sardar] #jozve::before,[data-s=sardar] .cover::before{inset:-23px}}
 
 /* ── وسترن ── */
-[data-s=western] .name{font:400 clamp(34px,4vw,58px)/1 Jomhuria}[data-s=western] header{background:#a92a1f;color:#fff1cf}
-[data-s=western] .info{background:#f1c587;border-bottom:10px solid #3d0f0d}[data-s=western] .watch{background:#3d0f0d;color:#ffe9c0;font:400 34px/1 Jomhuria;padding:10px 38px 4px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+[data-s=western] .name{font:400 clamp(34px,4vw,58px)/1 Jomhuria;padding-bottom:.18em}[data-s=western] header{background:#a92a1f;color:#fff1cf}
+[data-s=western] .info{background:#f1c587;border-bottom:10px solid #3d0f0d}[data-s=western] .watch{background:#3d0f0d;color:#ffe9c0;font:400 34px/1 Jomhuria;padding:0 38px 7px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
 
 [data-s=western] #jozve{background:#fbe6bf;border:4px solid #3d0f0d;outline:2px solid #3d0f0d;outline-offset:-14px;padding:clamp(28px,4vw,56px) max(5vw,28px);text-align:center;max-width:min(1000px,calc(100% - 28px));box-shadow:9px 12px 0 #3d0f0d33}[data-s=western] #jozve h1{font-size:clamp(80px,13vw,190px);line-height:.95}
 [data-s=western] #jozve li{border-color:#3d0f0d!important}[data-s=western] #jozve li a{display:block;padding:14px 4px 10px}[data-s=western] #jozve b{font-size:clamp(42px,6vw,82px);line-height:.95}[data-s=western] #jozve li a:hover,[data-s=western] #jozve li a:focus-visible{padding-inline-start:4px;color:#a3260f}
