@@ -41,7 +41,7 @@ html.cinema body{visibility:hidden}html.hall-on body{visibility:visible;overflow
 @media(max-width:560px){#styles{height:100svh}.strip{grid-template-columns:repeat(3,1fr);gap:7px;padding-inline:7px}.strip button{font-size:20px!important;aspect-ratio:4/3}}
 
 /* ── جست‌وجو توی جزوه‌ها ── */
-.find{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:clamp(14px,2vw,24px)!important;font:400 17px/1.6 Vazirmatn,Tahoma,sans-serif}
+.find{scroll-margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:clamp(14px,2vw,24px)!important;font:400 17px/1.6 Vazirmatn,Tahoma,sans-serif}
 .find input{flex:1 1 260px;min-height:50px;padding:0 18px;border:2px solid currentColor;border-radius:var(--fr,0);background:none;color:inherit;font:inherit}.find input::placeholder{color:inherit;opacity:.75}.find input::-webkit-search-cancel-button{filter:grayscale(1)}
 #picked{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border:2px solid currentColor;border-radius:var(--fr,0);color:inherit;font-weight:600;text-decoration:none}#picked:hover{text-decoration:underline;text-underline-offset:.4em}#picked[hidden]{display:none}
 .found{flex-basis:100%;text-align:start}.found p{margin:4px 0 8px;opacity:.9}.found ul{list-style:none;margin:0;padding:0;max-height:60svh;overflow-y:auto;overscroll-behavior:contain}
@@ -150,7 +150,7 @@ html.cinema body{visibility:hidden}html.hall-on body{visibility:visible;overflow
 [data-s=kelaket] .watch{background:#17191b;color:#fff;font-weight:700}[data-s=kelaket] #bar{border-top:12px solid;border-image:var(--chev) 12}[data-s=kelaket] #bar .now{font-weight:700}
 [data-s=kelaket] #jozve,[data-s=kelaket] .cover{position:relative;background:#17191b;color:#fff;padding:66px max(3.4vw,20px) 30px;box-shadow:9px 12px 0 #0002}[data-s=kelaket] #jozve{max-width:min(1100px,calc(100% - 28px));--line:#ffffff88;transform:rotate(-.6deg)}[data-s=kelaket] #jozve b{font-size:clamp(24px,3.2vw,42px)}[data-s=kelaket] #jozve li a:hover,[data-s=kelaket] #jozve li a:focus-visible{color:#ffd84a}
 [data-s=kelaket] .cover{max-width:1000px;margin-top:10px;margin-bottom:30px;transform-origin:100% 0}[data-s=kelaket] .cover h1{font-size:clamp(42px,9vw,124px)}[data-s=kelaket] .cover h1.long{font-size:clamp(30px,6vw,84px)}[data-s=kelaket] .back{color:#fff}
-[data-s=kelaket] .cover h1,[data-s=kelaket] .the-end .fin{border-block:3px solid currentColor;padding-bottom:.16em}[data-s=kelaket] .sheet h2{color:#fff}[data-s=kelaket] .sheet h2::before{content:"سکانس " counter(sc,persian);content:"سکانس " counter(sc,persian)/"";color:#ff8cc2}[data-s=kelaket] .sheet strong{color:#ffe79a}[data-s=kelaket] .toc details{border:0}
+[data-s=kelaket] .cover h1,[data-s=kelaket] .the-end .fin{border-block:3px solid currentColor;padding-block:.1em .16em}[data-s=kelaket] .sheet h2{color:#fff}[data-s=kelaket] .sheet h2::before{content:"سکانس " counter(sc,persian);content:"سکانس " counter(sc,persian)/"";color:#ff8cc2}[data-s=kelaket] .sheet strong{color:#ffe79a}[data-s=kelaket] .toc details{border:0}
 @media(prefers-reduced-motion:no-preference){[data-s=kelaket] .clap{animation:clap 5.5s cubic-bezier(.6,0,.3,1) infinite}}
 @keyframes clap{0%,62%,to{transform:none}74%,84%{transform:rotate(13deg)}88%{transform:none}}
 
@@ -172,7 +172,7 @@ html.cinema body{visibility:hidden}html.hall-on body{visibility:visible;overflow
 [data-s=faza] .watch{border:1px solid #bfe6ff;border-radius:99px;box-shadow:0 0 24px #3f8dff88,inset 0 0 18px #3f8dff55;font-weight:500;padding-inline:32px}[data-s=faza] .watch:hover{background:#dcecff;color:#03050d}
 [data-s=faza] #bar{border:1px solid #3f6bd0;border-radius:99px;box-shadow:0 0 30px #3f8dff55}[data-s=faza] #bar .now{font-weight:500}
 [data-s=faza] #jozve{--line:#3f6bd066;--hot:#ffb27a}[data-s=faza] #jozve b{font-weight:300}
-[data-s=faza] .cover{max-width:none;margin:0 calc(-1*max(3vw,14px)) 30px;padding:30px 4vw 150px;background:radial-gradient(60% 30px at 50% calc(100% - 92px),#ff9a4acc,#0000),radial-gradient(circle at 50% calc(100% - 92px),#fff 0 6px,#ffe7bd 14px,#ff9a4a66 60px,#0000 130px),radial-gradient(130vw 65vw at 50% calc(100% + 65vw - 90px),#03050d 0 49.6%,#8fd0ff 50%,#2c5fe055 50.8%,#0000 54%),radial-gradient(60% 70% at 40% 30%,#14205c,#0000)}
+[data-s=faza] .cover{max-width:none;margin:0 calc(-1*max(3vw,14px)) 30px;padding:30px 4vw 150px;background:radial-gradient(60% 30px at 50% calc(100% - 92px),#ff9a4acc,#0000),radial-gradient(circle at 50% calc(100% - 92px),#fff 0 6px,#ffe7bd 14px,#ff9a4a66 60px,#0000 130px),radial-gradient(130vw 65vw at 50% calc(100% + 65vw - 90px),#03050d 0 49.6%,#8fd0ff 50%,#2c5fe055 50.8%,#0000 54%),radial-gradient(60% 70% at 40% 30%,#14205c,#0000);-webkit-mask-image:linear-gradient(#0000,#000 28px calc(100% - 74px),#0000);mask-image:linear-gradient(#0000,#000 28px calc(100% - 74px),#0000)}
 [data-s=faza] .cover h1{background:linear-gradient(#fff,#cfe6ff 55%,#ffb27a);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.5}
 [data-s=faza] .sheet{padding-inline:0}[data-s=faza] .sheet h2{color:#fff}[data-s=faza] .sheet strong{color:#fff;font-weight:600}
 @media(prefers-reduced-motion:no-preference){[data-s=faza] .sunrise{animation:sun 9s ease-in-out infinite alternate}}

@@ -175,7 +175,7 @@
   };
 
   // ── چقدر خوندی، و ادامه از همون‌جا ──
-  const jump = b => { const r = rows[b]; if (!r) return; r.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash') };
+  const jump = (b, now) => { const r = rows[b]; if (!r) return; r.scrollIntoView({ block: 'center', behavior: now || calm.matches ? 'auto' : 'smooth' }); r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash') };
   let tick, last = STORE.get('jozve-last', {}); if (typeof last !== 'object' || !last) last = {};
   const minutes = Math.max(1, Math.round(words / 170));
   const went = () => {
@@ -185,7 +185,7 @@
   addEventListener('scroll', () => { tick ||= requestAnimationFrame(went) }, { passive: true }); addEventListener('resize', () => { tick ||= requestAnimationFrame(went) });
   const n = JOZVE.findIndex(j => j.id === note), take = document.createElement('p'); take.className = 'take'; take.textContent = `جزوه‌ی ${fa(n + 1)} از ${fa(JOZVE.length)}، حدود ${fa(minutes)} دقیقه خوندن`; $('.cover').append(take);
   const to = /^#b(\d+)$/.exec(location.hash), was = last[note];
-  if (to) setTimeout(() => jump(+to[1]), 60);
+  if (to) setTimeout(() => jump(+to[1], true), 60); // بدون سُر خوردن، چون همون موقع کات صفحه داره پخش می‌شه
   else if (was && was.p > 6 && was.p < 96 && !document.getElementById(location.hash.slice(1))) setTimeout(() => say(`تا ${fa(was.p)}٪ خونده بودی.`, ['ادامه از همون‌جا', () => jump(was.b)]), 700);
   addEventListener('hashchange', () => { const m = /^#b(\d+)$/.exec(location.hash); if (m) jump(+m[1]) });
 
