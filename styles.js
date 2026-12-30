@@ -32,7 +32,8 @@ window.STYLES = (() => {
       root.dataset.s = k; draw();
       if (y !== null) scrollBy({ top: line.getBoundingClientRect().top - y, behavior: 'instant' });   // وسط خوندن، همون خط سر جاش بمونه
     };
-    if (save) { try { localStorage.setItem('style', k) } catch (e) {} history.replaceState(null, '', '#' + k) }
+    try { sessionStorage.setItem('style', k); if (save) localStorage.setItem('style', k) } catch (e) {}
+    if (save) history.replaceState(null, '', '#' + k);
     if (document.startViewTransition && !calm.matches) document.startViewTransition(set).finished.catch(() => {});
     else set();
   };
