@@ -15,7 +15,7 @@
 .sheet ::selection{background:#ffe45c;color:#1a1208}
 
 /* ── نوار ابزار و نوارچه ── */
-#tools{position:fixed;z-index:30;bottom:max(10px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;overflow:hidden;border-radius:16px;background:#12100ef5;color:#f7f2e8;box-shadow:0 0 0 1px #ffffff38,0 10px 26px #0006;font:600 14px/1.2 Vazirmatn,Tahoma,sans-serif}
+#tools{position:fixed;z-index:30;bottom:max(10px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;overflow:hidden;border-radius:16px;background:#14110f;color:#f7f2e8;box-shadow:0 0 0 1px #ffffff38,0 10px 26px #0006;font:600 14px/1.2 Vazirmatn,Tahoma,sans-serif}
 #tools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:4px 18px 0;border:0;background:none;white-space:nowrap}#tools [hidden]{display:none}
 #tools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#tools b{color:#ffe45c}
 @media(min-width:1080px){#tools .parts{display:none}}@media(max-width:560px){#tools button{flex-direction:column;gap:3px;min-width:76px;min-height:56px;padding:7px 8px 4px;font-size:13px}}

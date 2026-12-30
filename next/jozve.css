@@ -88,7 +88,7 @@ html{scroll-padding-top:76px}
 [data-s=titr] #jozve{text-align:center;padding-bottom:12svh}[data-s=titr] #jozve li{border:0!important}
 [data-s=titr] #jozve li a{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:6px 0}[data-s=titr] #jozve b{text-align:left;font-size:clamp(23px,3.2vw,40px);font-weight:600}[data-s=titr] #jozve span{text-align:right;color:#a3a29e;opacity:1;align-self:center}
 [data-s=titr] #jozve{--hot:#ff5a5e}[data-s=titr] #jozve li a:hover,[data-s=titr] #jozve li a:focus-visible{padding-inline-start:0}
-[data-s=titr] .cover{max-width:none;margin-inline:calc(-1*max(3vw,14px))}[data-s=titr] .cover h1{background:#f5161b;color:#000;line-height:1;padding:.02em 3vw .3em;overflow:hidden}[data-s=titr] .cover p{color:#a3a29e}
+[data-s=titr] .cover{max-width:none;margin-inline:calc(-1*max(3vw,14px))}[data-s=titr] .cover h1{background:#f5161b;color:#000;line-height:1;padding:.14em 3vw .38em;overflow:hidden}[data-s=titr] .cover p{color:#a3a29e}
 [data-s=titr] .sheet{padding-inline:0}[data-s=titr] .sheet h2{color:#ff5a5e}[data-s=titr] .sheet h3{color:#fff}
 
 [data-s=kolazh] #jozve h1,[data-s=kolazh] .cover h1{display:inline-block;background:#ef1d1f;color:#0d0c0a;padding:.05em .4em .16em;border:10px solid #fff;transform:rotate(-1.6deg);box-shadow:5px 8px 0 #0003;position:relative}

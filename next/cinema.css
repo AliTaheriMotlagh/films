@@ -220,3 +220,4 @@ html.cinema body{visibility:hidden}html.hall-on body{visibility:visible;overflow
 @media(max-width:560px){[data-s=badkonak] #jozve li a{border-radius:34px;padding-inline:24px}[data-s=badkonak] #jozve li:nth-child(n){margin-inline:0}}
 
 @media print{.the-end,.skip-to,#hall,#hall-ui{display:none!important}.page .cover h1,.page .cover p{width:auto!important}}
+@media(max-width:700px){[data-s=samet] .art svg{max-height:max(280px,calc(100svh - 250px))}}
