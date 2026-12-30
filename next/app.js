@@ -37,10 +37,6 @@
 
   STYLES.painters.push(s => films.forEach((f, i) => { $(`#film-${CSS.escape(f.id)} .art`).innerHTML = SCENES[s](f, phone.matches, i) }));
   phone.addEventListener('change', STYLES.draw);
-  addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]') || window.INTRO?.on) return;
-    if (e.key === 'ArrowLeft') STYLES.step(1); else if (e.key === 'ArrowRight') STYLES.step(-1);
-  });
 
   // پخش: فایل خود سایت یا یوتیوب توی همین صفحه، و در غیر این صورت خود یوتیوب
   const player = $('#player'), stop = () => { player.querySelector('.screen').innerHTML = '' };   // صدا همون لحظه قطع بشه

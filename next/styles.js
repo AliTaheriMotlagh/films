@@ -75,6 +75,11 @@ window.STYLES = (() => {
   const step = n => go(LIST[(at() + n + LIST.length) % LIST.length][0]);
 
   addEventListener('hashchange', () => go(location.hash.slice(1), false));
+  addEventListener('keydown', e => {   // چپ و راست: توی صفحه‌ی فیلم‌ها همیشه، توی جزوه‌ها فقط وقتی حلقه بازه
+    const n = { ArrowLeft: 1, ArrowRight: -1 }[e.key];
+    if (!n || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || $('dialog[open]') || window.INTRO?.on || e.target.closest?.('input,textarea') || !($('#films') || reel && !reel.hidden)) return;
+    e.preventDefault(); step(n);
+  });
 
   const api = { LIST, draw, step, go, open, close, painters, again() {} };
   return api;

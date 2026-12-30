@@ -76,7 +76,7 @@ html{scroll-padding-top:76px}
 .toc a:hover{text-decoration:underline;text-underline-offset:.4em}.toc [aria-current]{color:var(--ac);text-decoration:underline 2px;text-underline-offset:.4em}
 @media(min-width:1080px){
  .body.has-toc{max-width:1120px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:0 40px;align-items:start}.has-toc>:not(.toc){grid-column:2}.has-toc>.sheet{grid-row:1}
- .toc{display:block;grid-area:1/1;position:sticky;top:20px;max-height:calc(100svh - 40px);overflow-y:auto;overscroll-behavior:contain;padding:8px 18px 14px;background:var(--tb)}
+ .toc{display:block;grid-area:1/1;position:sticky;top:20px;max-height:calc(100svh - 40px);overflow-y:auto;overscroll-behavior:contain;padding:8px 18px 14px;background:var(--tb);scrollbar-width:thin;scrollbar-color:var(--dm) transparent}
 }
 
 /* قدم بعدی */
