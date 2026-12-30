@@ -15,7 +15,7 @@
 [data-s=moj]{--jt:Lalezar;--jw:400;--pg:#57163b;--sh:#fffaea;--tx:#4a1332;--dm:#7a4a62;--ac:#b3261d;--ab:#ffc62e;--ao:#57163b;--ln:#efd9a8;--tb:#fffaea}
 
 /* ── قفسه‌ی جزوه‌ها ── */
-#jozve{max-width:1180px;margin:clamp(14px,3vw,44px) auto 30px;padding:0 max(4vw,18px);color:var(--pg)}.shelf main{padding:0}.onward{text-align:center;color:var(--pg);padding:10px 18px 50px}.onward a{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:.4em}
+#jozve{max-width:1180px;margin:clamp(14px,3vw,44px) auto 30px;padding:0 max(4vw,18px);color:var(--pg)}.page.shelf main{padding:0}.onward{text-align:center;color:var(--pg);padding:10px 18px 50px}.onward a{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:.4em}
 #jozve h1{font:var(--jw) clamp(44px,8vw,112px)/1.25 var(--jt),Vazirmatn}
 #jozve>p{opacity:.85;font-size:1.1em}
 #jozve ol{list-style:none;margin:clamp(18px,3vw,36px) 0 0;padding:0}

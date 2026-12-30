@@ -80,7 +80,7 @@ dl{display:flex;flex-wrap:wrap;gap:6px 28px}dl div{display:flex;gap:8px}dt{opaci
 [data-s=rizo]{--bg:#f2f3ee;--ink:#00636b;--f:Rakkas;--bar:#ff3f6e;--barink:#3b0714}
 [data-s=rizo] body{background:#f2f3ee}[data-s=rizo] body::after{content:"";position:absolute;inset:0;background:url(img/grain.png);opacity:.55;pointer-events:none;z-index:2;filter:invert(1)}
 [data-s=rizo] .ink{mix-blend-mode:multiply}[data-s=rizo] .art{isolation:isolate;background:#fbfcf8}[data-s=rizo] .art svg{overflow:hidden}
-[data-s=rizo] .name{font-size:clamp(26px,3.6vw,46px)}
+[data-s=rizo] .name{font:400 clamp(26px,3.6vw,46px)/1.4 Rakkas,Vazirmatn}
 [data-s=rizo] #films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px clamp(20px,4vw,64px);max-width:1240px;margin:auto;padding:8px max(4vw,16px)}
 @media(min-width:960px){[data-s=rizo] #films{grid-template-columns:repeat(2,minmax(0,clamp(330px,calc((100svh - 190px)*.75),560px)));justify-content:center}}
 [data-s=rizo] .info{padding-top:16px;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;font-family:Vazirmatn}
