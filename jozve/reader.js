@@ -9,11 +9,13 @@
 
   // ── نوار ابزار پایین صفحه ──
   const bar = document.createElement('div'); bar.id = 'tools'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'ابزار خوندن');
+  const toc = $('.toc');
   bar.innerHTML = `<i class="gone" aria-hidden="true"></i>
+    ${toc ? `<button type="button" class="parts" aria-haspopup="dialog">${icon('M4 6h16M8 12h12M8 18h12')}<span>فهرست</span></button>` : ''}
     <button type="button" class="pen" aria-pressed="false">${icon('M4 20h6M14.5 4.5l5 5L11 18H6v-5z')}<span>ماژیک</span></button>
-    <button type="button" class="list" aria-haspopup="dialog">${icon('M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5')}<span>نکته‌هام <b></b></span></button>
+    <button type="button" class="list" aria-haspopup="dialog">${icon('M6 4h12v16l-6-4.4L6 20z')}<span>نکته‌هام <b></b></span></button>
     <button type="button" class="look" aria-haspopup="dialog">${icon('M3 19L8.5 5 14 19M5 14.5h7M15 19l3.5-9 3.5 9M16.2 16.5h4.6')}<span>ظاهر</span></button>
-    <button type="button" class="hall" aria-pressed="false">${icon('M9 18h6M10 21h4M8.5 15c-2-1.4-3-3.2-3-5.4a6.5 6.5 0 0 1 13 0c0 2.2-1 4-3 5.4z')}<span>چراغ‌ها</span></button>`;
+    <button type="button" class="hall" hidden>${icon('M9 18h6M10 21h4M8.5 15c-2-1.4-3-3.2-3-5.4a6.5 6.5 0 0 1 13 0c0 2.2-1 4-3 5.4z')}<span>روشن کن</span></button>`;
   document.body.append(bar);
   const live = document.createElement('p'); live.id = 'said'; live.setAttribute('role', 'status'); document.body.append(live);
   let hush; const say = (t, act) => { live.innerHTML = ''; live.append(t); if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = act[0]; b.onclick = () => { act[1](); live.className = '' }; live.append(b) } live.className = 'on'; clearTimeout(hush); hush = setTimeout(() => { live.className = '' }, act ? 9000 : 2600) };
@@ -98,12 +100,18 @@
   });
   addEventListener('pointerup', e => { if (!marker || pop.contains(e.target) || bar.contains(e.target)) return; setTimeout(() => { const s = getSelection(); if (s.rangeCount && !s.isCollapsed && sheet.contains(s.getRangeAt(0).commonAncestorContainer)) { const p = partsOf(s.getRangeAt(0)); if (p.length) add(p); s.removeAllRanges() } }, 30) });
   addEventListener('pointerdown', e => { if (!pop.hidden && cur && !pop.contains(e.target) && !e.target.closest('mark[data-h]')) hide() });
-  addEventListener('keydown', e => { if (e.key === 'Escape') { hide(); if (marker) $('.pen', bar).click(); else if (root.classList.contains('hall')) $('button.hall', bar).click() } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { hide(); if (marker) $('.pen', bar).click(); else if (root.classList.contains('hall') && !document.querySelector('dialog[open]')) hall() } });
 
   // ── پنجره‌ها ──
   const box = (cls, name) => { const d = document.createElement('dialog'); d.className = 'say ' + cls; d.setAttribute('aria-label', name); document.body.append(d); d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x')) d.close() }); return d };
   const top = t => `<div class="top"><h2>${t}</h2><button type="button" class="x">بستن</button></div>`;
-  let dWrite, dList, dLook, dStill;
+  let dWrite, dList, dLook, dStill, dParts;
+
+  const parts = () => {
+    dParts ||= box('parts-list', 'فهرست این جزوه'); dParts.innerHTML = top('فهرست') + $('.toc ol').outerHTML;
+    dParts.onclick = e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); dParts.close(); document.getElementById(a.hash.slice(1)).scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }) } };
+    dParts.showModal(); $('[aria-current]', dParts)?.scrollIntoView({ block: 'center' });
+  };
 
   const write = h => {
     dWrite ||= box('write', 'یادداشت');
@@ -155,10 +163,11 @@
     const pick = (k, opts) => `<p class="pick">${opts.map(([v, n]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${look[k] === v}">${n}</button>`).join('')}</p>`;
     dLook.innerHTML = `${top('ظاهر متن')}<h3>اندازه</h3><p class="pick"><button type="button" data-z="-1" aria-label="کوچیک‌تر">−</button><output>${fa(Math.round(look.size * 100))}٪</output><button type="button" data-z="1" aria-label="بزرگ‌تر">+</button></p>
       <h3>فاصله‌ی خط‌ها</h3>${pick('lead', [[.88, 'کم'], [1, 'معمولی'], [1.18, 'زیاد']])}<h3>کاغذ</h3>${pick('paper', [['', 'خود استایل'], ['white', 'سفید'], ['cream', 'کاهی'], ['night', 'شب']])}<h3>فونت متن</h3>${pick('font', [['', 'خود استایل'], ['plain', 'ساده']])}
-      <p class="act"><button type="button" class="main st">عوض کردن استایل سایت</button></p>`;
+      <p class="act"><button type="button" class="main dark">چراغ‌ها رو خاموش کن</button><button type="button" class="st">استایل سایت</button></p>`;
     dLook.onclick = e => {
       const b = e.target.closest('button'); if (e.target === dLook || b?.matches('.x')) return dLook.close(); if (!b) return;
       if (b.matches('.st')) { dLook.close(); return STYLES.open() }
+      if (b.matches('.dark')) { dLook.close(); return hall() }
       if (b.dataset.z) look.size = Math.round(Math.max(.8, Math.min(1.8, look.size + b.dataset.z * .1)) * 10) / 10; else look[b.dataset.k] = b.dataset.k === 'lead' ? +b.dataset.v : b.dataset.v;
       STORE.set('jozve-look', look); hold(wear); const f = b.dataset.z ? `[data-z="${b.dataset.z}"]` : `[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`; looks(); $(f, dLook)?.focus();
     };
@@ -170,7 +179,7 @@
   let lit = -1;
   const light = () => { if (!root.classList.contains('hall')) return; const mid = innerHeight * .42; let best = 0, d = 1e9; rows.forEach((r, i) => { const b = r.getBoundingClientRect(), q = b.top > mid ? b.top - mid : b.bottom < mid ? mid - b.bottom : 0; if (q < d) { d = q; best = i } }); if (best !== lit) { rows[lit]?.classList.remove('lit'); rows[lit = best].classList.add('lit') } };
   const hall = () => {
-    const on = root.classList.toggle('hall'); $('button.hall', bar).setAttribute('aria-pressed', on); $('button.hall span', bar).textContent = on ? 'روشن کن' : 'چراغ‌ها';
+    const on = root.classList.toggle('hall'); $('button.hall', bar).hidden = !on;
     if (on) { lit = -1; light(); if (sheet.getBoundingClientRect().top > innerHeight * .4) jump(0); say('چراغ‌ها خاموش شد؛ اسکرول کن، نور باهات میاد.') } else { rows[lit]?.classList.remove('lit'); lit = -1 }
   };
 
@@ -183,7 +192,7 @@
     const i = rows.findIndex(r => r.getBoundingClientRect().bottom > 90); if (scrollY > 300 && i >= 0) { last[note] = { p: Math.round(p * 100), b: i, at: Date.now() }; clearTimeout(went.s); went.s = setTimeout(() => STORE.set('jozve-last', { ...STORE.get('jozve-last', {}), [note]: last[note] }), 400) }
   };
   addEventListener('scroll', () => { tick ||= requestAnimationFrame(went) }, { passive: true }); addEventListener('resize', () => { tick ||= requestAnimationFrame(went) });
-  const n = JOZVE.findIndex(j => j.id === note), take = document.createElement('p'); take.className = 'take'; take.textContent = `جزوه‌ی ${fa(n + 1)} از ${fa(JOZVE.length)}، حدود ${fa(minutes)} دقیقه خوندن`; $('.cover').append(take);
+  $('.cover p').append(` · حدود ${fa(minutes)} دقیقه`);
   const to = /^#b(\d+)$/.exec(location.hash), was = last[note];
   if (to) setTimeout(() => jump(+to[1], true), 60); // بدون سُر خوردن، چون همون موقع کات صفحه داره پخش می‌شه
   else if (was && was.p > 6 && was.p < 96 && !document.getElementById(location.hash.slice(1))) setTimeout(() => say(`تا ${fa(was.p)}٪ خونده بودی.`, ['ادامه از همون‌جا', () => jump(was.b)]), 700);
@@ -216,7 +225,7 @@
   };
 
   $('.pen', bar).onclick = e => { marker = !marker; e.currentTarget.setAttribute('aria-pressed', marker); root.classList.toggle('marking', marker); root.dataset.pen = color; hide(); if (marker) say('ماژیک دستته: روی هر خط بزن، یا روش بکش.'); else live.className = '' };
-  $('.list', bar).onclick = () => list(true); $('.look', bar).onclick = looks; $('button.hall', bar).onclick = hall;
+  $('.list', bar).onclick = () => list(true); $('.look', bar).onclick = looks; if (toc) $('.parts', bar).onclick = parts; $('button.hall', bar).onclick = hall;
   addEventListener('storage', e => { if (e.key === 'jozve-notes') { notes = all(); paint() } });   // همین جزوه توی یه زبانه‌ی دیگه هم بازه
   paint(); went(); if (location.hash === '#nokte') list(false);
 }

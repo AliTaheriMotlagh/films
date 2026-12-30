@@ -1,10 +1,9 @@
 // ورود سایت: یه سالن سینمای تاریک. پرده کنار می‌ره، لیدر فیلم با عقربه‌ی لوگو می‌شمره ۳، ۲، ۱،
-// و بعد دوربین از روی صندلی‌ها می‌ره توی پرده؛ چیزی که روی پرده‌ست خود همین صفحه‌ست، نه عکسش.
+// و دوربین از روی صندلی‌ها می‌ره توی پرده؛ چیزی که روی پرده‌ست خود همین صفحه‌ست، نه عکسش.
 // فقط بار اول میاد، با هر لمس یا کلید رد می‌شه، و تا کسی نخواد صدا نداره.
 window.INTRO = (() => {
   const root = document.documentElement, $ = s => document.querySelector(s);
-  const T = { curtain: .3, count: .75, beat: .56, logo: 2.43, cuts: [2.95, 3.37, 3.79, 4.21], push: 4.15, end: 5.65 };   // ثانیه؛ برش‌ها آروم‌تر از سه تا در ثانیه‌ان
-  const TOUR = ['kashi', 'neon', 'western'];
+  const T = { curtain: .2, count: .5, beat: .46, logo: 1.88, cut: 2.36, push: 2.36, end: 3.8 };   // ثانیه؛ کوتاه، که زود به خود فیلم‌ها برسه
   const GLOW = { kashi: '#3f86f0', neon: '#ff2a7f', western: '#ff8a3a', titr: '#f5161b' };
   const DIGITS = [[610, 571, 'M610 40Q610 110 589 166Q568 222 534 254Q499 285 460 285Q433 285 406 270Q378 254 363 224H354Q307 297 235 297Q215 297 202 293Q206 353 206 421Q206 487 203 543Q176 556 128 564Q79 571 44 571L39 567Q43 491 43 440Q43 220 0 37L155 2L159 19L161 20Q167 67 188 90Q209 114 238 114Q271 114 298 84Q326 54 335 1L419 14Q417 30 417 38Q417 71 431 91Q445 111 467 111Q492 111 507 82Q522 53 524 0H608Q610 28 610 40Z'], [437, 570, 'M437 39Q437 92 420 152Q402 211 362 254Q322 296 258 296Q227 296 200 287Q206 360 206 425Q206 470 202 542Q176 555 128 562Q79 570 43 570L39 566Q42 510 42 445Q42 218 0 36L155 1Q156 8 160 24Q164 40 165 47Q172 80 194 96Q217 113 250 113Q283 113 312 88Q340 62 352 0L436 13Q437 20 437 39Z'], [206, 569, 'M39 565Q42 509 42 444Q42 217 0 35L155 0Q206 207 206 417Q206 467 202 541Q176 554 128 562Q79 569 43 569L39 565Z']];   // ۳، ۲، ۱: پهنا، بلندی، شکل
   const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x, ease = x => { x = clamp(x); return x * x * (3 - 2 * x) }, dolly = x => { x = clamp(x); return x < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2 }, mix = (a, b, q) => a + (b - a) * q;
@@ -130,8 +129,8 @@ window.INTRO = (() => {
 
   // حالت سالن در لحظه‌ی t
   const state = (t, style) => {
-    const cut = T.cuts.filter(x => t >= x).length, on = ease((t - .1) / .5), L = !cut ? [255, 236, 200] : rgb(GLOW[style] || '#ffe2b0');
-    return { p: dolly((t - T.push) / (T.end - T.push)), open: ease((t - T.curtain) / 1.15), leader: t < T.cuts[0], light: L, power: on * mix(.35, 1, ease((t - .55) / .5)) * (.95 + .05 * seed(Math.floor(t * 12))), beam: ease((t - .5) / .4), black: 1 - ease(t / .5) };
+    const cut = t >= T.cut, on = ease((t - .1) / .5), L = !cut ? [255, 236, 200] : rgb(GLOW[style] || '#ffe2b0');
+    return { p: dolly((t - T.push) / (T.end - T.push)), open: ease((t - T.curtain) / 1.15), leader: !cut, light: L, power: on * mix(.35, 1, ease((t - .55) / .5)) * (.95 + .05 * seed(Math.floor(t * 12))), beam: ease((t - .5) / .4), black: 1 - ease(t / .5) };
   };
 
   // صدا، فقط اگه کسی بخواد: تق‌تق آپارات، بوق لیدر و باد رفتن توی پرده
@@ -150,29 +149,27 @@ window.INTRO = (() => {
   const api = { on: false, paint, state, T, DIGITS };
   api.play = ({ loud = false } = {}) => {
     if (api.on) return; api.on = true;
-    const body = document.body, last = root.dataset.s, back = scrollY;
+    const body = document.body, style = root.dataset.s;
     root.classList.add('cinema'); root.style.scrollBehavior = 'auto'; scrollTo(0, 0);
     try { localStorage.setItem('seen', 1) } catch (e) {}
     const cv = document.createElement('canvas'), ui = document.createElement('div'), g = cv.getContext('2d');
     cv.id = 'hall'; cv.setAttribute('aria-hidden', 'true'); ui.id = 'hall-ui'; ui.innerHTML = '<button type="button" class="mute">با صدا</button><button type="button" class="skip">رد کردن</button>';
     root.append(cv, ui); root.classList.add('hall-on');
-    let w, h, t = 0, prev = 0, style = last, rate = 1, slow = 0, frames = 0, audio, raf;
+    let w, h, t = 0, prev = 0, rate = 1, slow = 0, frames = 0, audio, raf;
     const P = s => new Path2D(document.querySelector('#logo ' + s).getAttribute('d')), kit = { digits: DIGITS.map(([a, b, d]) => [a, b, new Path2D(d)]), logo: [P('.l1 path'), P('.l2 path'), P('.l3 path')], hand: P('.h1 path'), short: P('.h2 path') };
     const size = () => { w = root.clientWidth; h = innerHeight; const q = Math.min(devicePixelRatio || 1, w > 1500 ? 1 : 1.5); cv.width = w * q; cv.height = h * q; g.setTransform(q, 0, 0, q, 0, 0); body.style.height = h + 'px' };
-    const wear = k => { if (k === style) return; style = k; root.dataset.s = k; STYLES.draw() };
-    const rush = () => { if (t >= T.push) return; wear(last); rate = 2.4; t = T.push + (T.end - T.push) * .2; stop(audio) };
+    const rush = () => { if (t >= T.push) return; rate = 2.4; t = T.push + (T.end - T.push) * .2; stop(audio) };
     const stop = a => { try { a?.gain.setTargetAtTime(0, ac.currentTime, .12) } catch (e) {} };
     const done = () => {
-      cancelAnimationFrame(raf); wear(last); stop(audio); cv.remove(); ui.remove(); root.classList.remove('cinema', 'hall-on'); root.style.scrollBehavior = '';
+      cancelAnimationFrame(raf); stop(audio); cv.remove(); ui.remove(); root.classList.remove('cinema', 'hall-on'); root.style.scrollBehavior = '';
       for (const p of ['transform', 'transformOrigin', 'clipPath', 'height']) body.style[p] = '';
       removeEventListener('resize', size); for (const e of ['pointerdown', 'keydown', 'wheel', 'touchmove']) removeEventListener(e, any, true);
       api.on = false;
     };
     const any = e => { if (e.target.closest?.('.mute')) return; if (e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta)$/.test(e.key)) return; if (e.type === 'keydown' && document.activeElement?.closest?.('.mute')) return; if (e.cancelable && e.type !== 'pointerdown') e.preventDefault(); rush() };
     const tick = now => {
-      const dt = prev ? Math.min(.06, (now - prev) / 1000) : 0; if (prev && t < T.cuts[0]) { frames++; if (now - prev > 55) slow++; if (frames === 24 && slow > 14) rush() }   // گوشی کم‌زور معطل نشه
+      const dt = prev ? Math.min(.06, (now - prev) / 1000) : 0; if (prev && t < T.cut) { frames++; if (now - prev > 55) slow++; if (frames === 24 && slow > 14) rush() }   // گوشی کم‌زور معطل نشه
       prev = now; t += dt * rate; if (t >= T.end) return done();
-      const cut = T.cuts.filter(x => t >= x).length; if (cut && t < T.push + .1) wear(cut > TOUR.length ? last : TOUR.filter(k => k !== last)[cut - 1] || last); else if (cut) wear(last);
       const o = Object.assign(state(t, style), kit), c = camera(o.p, w, h);
       body.style.transform = `translate(${c.x}px,${c.y - c.s * c.y0}px) scale(${c.s})`; body.style.clipPath = `inset(${c.y0}px 0 ${Math.max(0, h - c.y1)}px)`;
       paint(g, w, h, t, o); raf = requestAnimationFrame(tick);

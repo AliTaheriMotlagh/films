@@ -190,9 +190,9 @@
       return svg(W, H, `<defs><pattern id="${id}w" width="132" height="84" patternUnits="userSpaceOnUse"><rect width="132" height="84" fill="#0f0a10"/><g fill="#33202a"><rect x="2" y="2" width="128" height="38" rx="3"/><rect x="-64" y="44" width="128" height="38" rx="3"/><rect x="68" y="44" width="128" height="38" rx="3"/></g><path d="M6 8h70M80 30h40M10 52h44M76 74h30" stroke="#472e3b" stroke-width="3"/></pattern>
           <filter id="${id}b" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="16"/></filter><filter id="${id}c" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="58"/></filter>
           <radialGradient id="${id}g" r=".72"><stop offset="0" stop-color="#0000"/><stop offset="1" stop-color="#0c0710"/></radialGradient></defs>
-        <rect width="${W}" height="${H}" fill="url(#${id}w)"/><ellipse cx="${W / 2}" cy="${H / 2}" rx="${w * .56}" ry="${h * .5}" fill="${hot}" opacity=".42" filter="url(#${id}c)"/>
-        <rect width="${W}" height="${H}" fill="url(#${id}g)"/>${tube(frame, cool)}
-        <g class="buzz">${mark(f, x, y, w, `fill="${hot}" stroke="${hot}" stroke-width="${px(18)}" opacity=".7" filter="url(#${id}b)"`, 'Gulzar')}${mark(f, x, y, w, `fill="${hot}" stroke="${hot}" stroke-width="${px(9)}" stroke-linejoin="round"`, 'Gulzar')}${mark(f, x, y, w, 'fill="#fff6fb"', 'Gulzar')}</g>`, 'preserveAspectRatio="xMidYMid slice"');
+        <rect x="${-W}" width="${W * 3}" height="${H}" fill="url(#${id}w)"/><ellipse cx="${W / 2}" cy="${H / 2}" rx="${w * .56}" ry="${h * .5}" fill="${hot}" opacity=".42" filter="url(#${id}c)"/>
+        <rect x="${-W}" width="${W * 3}" height="${H}" fill="url(#${id}g)"/>${tube(frame, cool)}
+        <g class="buzz">${mark(f, x, y, w, `fill="${hot}" stroke="${hot}" stroke-width="${px(18)}" opacity=".7" filter="url(#${id}b)"`, 'Gulzar')}${mark(f, x, y, w, `fill="${hot}" stroke="${hot}" stroke-width="${px(9)}" stroke-linejoin="round"`, 'Gulzar')}${mark(f, x, y, w, 'fill="#fff6fb"', 'Gulzar')}</g>`, 'class="wide"');
     },
 
     // کاشی ستاره و چلیپا با کتیبه

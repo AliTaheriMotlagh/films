@@ -2,6 +2,8 @@
 {
   const { svg, mark, high, box, pen, rnd, safe, hills, poles, FA, id } = DRAW;
   const FILL = 'preserveAspectRatio="xMidYMid slice"';
+  const WIDE = 'class="wide"';   // کل قاب همیشه دیده بشه و فقط زمینه‌ش تا لبه‌های صفحه بره
+  const back = (W, H, fill) => `<rect x="${-W}" width="${W * 3}" height="${H}" fill="${fill}"/>`;
   const mid = (f, W, H, w, font, dy = 0) => { const h = high(f, w, font); return [(W - w) / 2, (H - h) / 2 + dy, w, h] };
   const list = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
 
@@ -56,8 +58,8 @@
         ${[[X, Y, 1, 1], [X + w2, Y, -1, 1], [X, Y + h2, 1, -1], [X + w2, Y + h2, -1, -1]].map(([a, b, c, d]) => `<g transform="translate(${a} ${b}) scale(${c} ${d})">${corner}</g>`).join('')}`;
       const dust = `<g class="dust" stroke="${cream}" fill="${cream}">${list(tall ? 16 : 26, () => `<circle cx="${(r() * W).toFixed(0)}" cy="${(r() * H).toFixed(0)}" r="${(r() * 2.4 + .5).toFixed(1)}" stroke="none" opacity="${(.2 + r() * .5).toFixed(2)}"/>`)}<path d="M${W * .23} 0q4 ${H / 2}-3 ${H}M${W * .71} 0q-5 ${H / 2} 2 ${H}" fill="none" stroke-width="1.4" opacity=".28"/></g>`;
       const [x, y, w, h] = mid(f, W, H, loud ? (tall ? 520 : 760) : (tall ? 420 : 400), 'Ruqaa');
-      if (!loud) return svg(W, H, `<rect width="${W}" height="${H}" fill="${dark}"/>${frame}${mark(f, x, y - 12, w, `fill="${cream}"`, 'Ruqaa')}
-        <path d="M${W / 2 - 150} ${y + h + 40}h120m60 0h120M${W / 2} ${y + h + 26}l14 14-14 14-14-14z" stroke="${cream}" stroke-width="3" fill="${cream}"/>${dust}`, FILL);
+      if (!loud) return svg(W, H, `${back(W, H, dark)}${frame}${mark(f, x, y - 12, w, `fill="${cream}"`, 'Ruqaa')}
+        <path d="M${W / 2 - 150} ${y + h + 40}h120m60 0h120M${W / 2} ${y + h + 26}l14 14-14 14-14-14z" stroke="${cream}" stroke-width="3" fill="${cream}"/>${dust}`, WIDE);
       const R = tall ? 372 : 392;
       return svg(W, H, `<defs><clipPath id="${k}"><circle cx="${W / 2}" cy="${H / 2}" r="${R}"/></clipPath><radialGradient id="${k}g"><stop offset=".55" stop-color="${dark}" stop-opacity="0"/><stop offset="1" stop-color="${dark}"/></radialGradient><linearGradient id="${k}s" x2="0" y2="1"><stop offset="0" stop-color="#8f7e5e"/><stop offset=".7" stop-color="#e7d5ae"/></linearGradient></defs>
         <rect width="${W}" height="${H}" fill="${dark}"/><g class="iris"><g clip-path="url(#${k})"><rect x="${W / 2 - R}" y="${H / 2 - R}" width="${R * 2}" height="${R * 2}" fill="url(#${k}s)"/><svg x="${W / 2 - R - 40}" y="${H / 2 - R}" width="${R * 2 + 80}" height="${R * 2}" viewBox="0 0 1600 900" ${FILL}>${hills('#8b7a5a', '#4f4330')}${poles('#2a2218', 5)}</svg><circle cx="${W / 2}" cy="${H / 2}" r="${R + 2}" fill="url(#${k}g)"/></g></g>
@@ -77,11 +79,11 @@
       const fan = tall ? 90 : 150;
       return svg(W, H, `<defs><radialGradient id="${k}b"><stop offset="0" stop-color="#fffbe6"/><stop offset=".3" stop-color="#ffd257"/><stop offset=".5" stop-color="#ff9d1e" stop-opacity=".55"/><stop offset="1" stop-color="#ff9d1e" stop-opacity="0"/></radialGradient><g id="${k}u"><circle r="21" fill="url(#${k}b)"/><circle r="8" fill="#fff8dc"/></g>
           <radialGradient id="${k}w"><stop offset="0" stop-color="#fffdf1"/><stop offset="1" stop-color="${milk}"/></radialGradient><radialGradient id="${k}n" r=".75"><stop offset="0" stop-color="#7a1f2a"/><stop offset=".55" stop-color="#1d2a3c"/><stop offset="1" stop-color="${night}"/></radialGradient></defs>
-        <rect width="${W}" height="${H}" fill="url(#${k}n)"/><g fill="#fff" opacity=".045">${ray}</g>
+        ${back(W, H, `url(#${k}n)`)}<g fill="#fff" opacity=".045">${ray}</g>
         <path d="M${X - B - 26} ${Y - B - 26}h${w2 + B * 2 + 52}v${h2 + B * 2 + 52}h${-w2 - B * 2 - 52}z" fill="${red}"/><path d="M${X - B - 26} ${Y + h2 + B + 26}h${w2 + B * 2 + 52}l-34 34H${X - B + 8}z" fill="#8e130c"/>
         ${loud ? `<path d="M${W / 2 - fan} ${Y - B - 26}q0-${fan * .7} ${fan}-${fan * .74} ${fan} ${fan * .04} ${fan} ${fan * .74}z" fill="${red}"/><g stroke="${milk}" stroke-width="5" fill="none" stroke-linecap="round">${list(7, i => { const a = Math.PI * (i + 1) / 8; return `<path d="M${(W / 2 + 26 * Math.cos(a)).toFixed(0)} ${(Y - B - 34 - 16 * Math.sin(a)).toFixed(0)}L${(W / 2 + fan * .76 * Math.cos(a)).toFixed(0)} ${(Y - B - 30 - fan * .54 * Math.sin(a)).toFixed(0)}"/>` })}</g>` : ''}
         <rect x="${X}" y="${Y}" width="${w2}" height="${h2}" fill="url(#${k}w)"/><g stroke="#d9c999" stroke-width="3">${list(loud ? 4 : 3, i => `<path d="M${X} ${Y + h2 * (i + .5) / (loud ? 4 : 3)}h${w2}"/>`)}</g>
-        ${mark(f, x, y, w, 'fill="#15110d"', 'Lalezar')}<g class="bulb">${half(0)}</g><g class="bulb two">${half(1)}</g>`, FILL);
+        ${mark(f, x, y, w, 'fill="#15110d"', 'Lalezar')}<g class="bulb">${half(0)}</g><g class="bulb two">${half(1)}</g>`, WIDE);
     },
 
     // غروب بیابون؛ تیرهای برق فیلم این‌جا تیر تلگرافن
@@ -129,13 +131,13 @@
       const cell = (i, a, b) => { const c = X + w2 - w2 / 6 - i * w2 / 3; return t(c, rowY + (loud ? 38 : 24), a, loud ? 24 : 15, .7) + t(c, rowY + h2 * (loud ? .25 : .28), b, loud ? (tall ? 40 : 54) : 21) };
       const [d, m] = [f.facts?.[0]?.[1] || '', f.facts?.[1]?.[1] || ''];
       return svg(W, H, `<defs><clipPath id="${k}s"><rect width="${w2}" height="${sh}"/></clipPath><filter id="${k}c" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".42 .3" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.6 2.95" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>
-        <rect width="${W}" height="${H}" fill="#dedbd2"/><path d="M0 ${H * .82}H${W}V${H}H0z" fill="#cbc7bb"/>${tape(W * .1, H * .13, -12, '#ff4fa0', tall ? .7 : 1)}${tape(W * .91, H * .9, 24, '#19b7d8', tall ? .7 : 1)}${tape(W * (tall ? .84 : .93), H * .1, 78, '#f6d21f', .62)}
+        ${back(W, H, '#dedbd2')}<path d="M${-W} ${H * .82}h${W * 3}V${H}h${-W * 3}z" fill="#cbc7bb"/>${tape(W * .1, H * .13, -12, '#ff4fa0', tall ? .7 : 1)}${tape(W * .91, H * .9, 24, '#19b7d8', tall ? .7 : 1)}${tape(W * (tall ? .84 : .93), H * .1, 78, '#f6d21f', .62)}
         <g transform="rotate(${loud ? -2 : 3} ${W / 2} ${H / 2})"><path d="M${X + 14} ${Y + 18}h${w2}v${h2}h${-w2}z" fill="#0003"/>
           <g transform="translate(${X} ${Y - sh})"><rect width="${w2}" height="${sh + 2}" fill="${ink}"/>${bars(0)}</g><rect x="${X}" y="${Y}" width="${w2}" height="${h2}" fill="${ink}"/>
           <g class="clap" style="transform-origin:${X + w2 - 20}px ${Y - sh}px"><g transform="translate(${X} ${Y - sh * 2})"><rect width="${w2}" height="${sh}" fill="${ink}"/>${bars(1)}</g></g><circle cx="${X + w2 - sh * .4}" cy="${Y - sh}" r="${sh * .17}" fill="#a9adb0"/>
           <path d="M${X + 16} ${rowY}h${w2 - 32}M${X + w2 / 3} ${rowY}v${h2 * .27}M${X + w2 * 2 / 3} ${rowY}v${h2 * .27}" stroke="#fff" stroke-width="${loud ? 4 : 2.4}" opacity=".85"/>
           <g filter="url(#${k}c)">${mark(f, X + (w2 - (loud ? w2 * .84 : w2 * .74)) / 2, Y + (rowY - Y - high(f, loud ? w2 * .84 : w2 * .74, 'Playpen')) / 2, loud ? w2 * .84 : w2 * .74, 'fill="#fff"', 'Playpen')}</g>
-          ${cell(0, 'تاریخ', safe(d))}${cell(1, 'مدت', safe(m))}${cell(2, 'فیلم', ['یک', 'دو', 'سه', 'چهار', 'پنج'][FILMS.indexOf(f)] || '')}</g>`, FILL);
+          ${cell(0, 'تاریخ', safe(d))}${cell(1, 'مدت', safe(m))}${cell(2, 'فیلم', ['یک', 'دو', 'سه', 'چهار', 'پنج'][FILMS.indexOf(f)] || '')}</g>`, WIDE);
     },
 
     // میز تدوین: مانیتور، باندهای صدا و تصویر، و خط پخش
